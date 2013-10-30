@@ -1,1 +1,3 @@
-Welcome to the oasis-datacore wiki!
+
+* [Datacore Quickstart](https://github.com/pole-numerique/oasis-datacore) (README)
+* [[MongoDB Quickstart]]
