@@ -1,14 +1,25 @@
+## Installation process :
 
-### Installation process :
-As said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ :
+On Ubuntu, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ :
+
+    echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
+
+On Debian, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-debian/ :
+
+echo 'deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
+
+Then for all do :
 
     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-    echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
     sudo apt-get update
     sudo apt-get install mongodb-10gen
 
 NB. which version : MongoDB is provided as (.deb) packages within distributions (Ubuntu...), however MongoDB provider 10gen provides more up to date packages, which are therefore chosen.
 (from http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ )
+
+NB. in production, MongoDB 64 bits is required, which will be automatically chosen if you've got a 64 bit system. To make sure : ```uname -m```
+
+NB. to check your system : ```lsb_release -a```
 
 ### start :
 
