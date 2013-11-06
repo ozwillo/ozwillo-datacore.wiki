@@ -3,16 +3,13 @@
 On Ubuntu, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ :
 
     echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-
-On Debian, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-debian/ :
-
-    echo 'deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-
-Then for all do :
-
     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
     sudo apt-get update
     sudo apt-get install mongodb-10gen
+
+On Debian, replace the first line by, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-debian/ :
+
+    echo 'deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
 
 NB. which version : MongoDB is provided as (.deb) packages within distributions (Ubuntu...), however MongoDB provider 10gen provides more up to date packages, which are therefore chosen.
 (from http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ )
