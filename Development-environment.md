@@ -3,7 +3,7 @@ The current page gives details about how to set up your development environment.
 ## System dependencies
 In short :
 
-* **Required** : Oracle's [JDK 7](http://www.oracle.com/technetwork/java/javase/downloads/index.html), [Maven](http://maven.apache.org/docs/2.2.1/release-notes.html), [git](http://help.github.com/set-up-git-redirect), openssh _(for git)_
+* **Required** : [MongoDB](http://docs.mongodb.org/manual/installation/), Oracle's [JDK 7](http://www.oracle.com/technetwork/java/javase/downloads/index.html), [Maven](http://maven.apache.org/docs/2.2.1/release-notes.html), [git](http://help.github.com/set-up-git-redirect), openssh _(for git)_
 
 In details : see below.
 
