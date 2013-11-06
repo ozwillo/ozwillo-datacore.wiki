@@ -1,5 +1,6 @@
-## Installation process :
+## Installation :
 
+### Install on Linux :
 On Ubuntu, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ :
 
     echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
@@ -11,18 +12,11 @@ On Debian, replace the first line by, as said at http://docs.mongodb.org/manual/
 
     echo 'deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
 
-NB. which version : MongoDB is provided as (.deb) packages within distributions (Ubuntu...), however MongoDB provider 10gen provides more up to date packages, which are therefore chosen.
-(from http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ )
-
-NB. in production, MongoDB 64 bits is required, which will be automatically chosen if you've got a 64 bit system. To make sure : ```uname -m```
-
-NB. to check your system : ```lsb_release -a```
-
-### start :
+(should be already done) start :
 
     sudo service mongodb start
 
-This should display the following start trace :
+This should display the following start trace (or look in /var/log/mongodb/mongodb.log) :
 
     Mon Aug 26 19:27:50.152 [initandlisten] db version v2.4.6
     Mon Aug 26 19:27:50.152 [initandlisten] git version: b9925db5eac369d77a3a5f5d98a145eaaacd9673
@@ -30,7 +24,7 @@ This should display the following start trace :
     Mon Aug 26 19:27:50.152 [initandlisten] allocator: system
     Mon Aug 26 19:27:50.152 [initandlisten] options: { config: "/etc/mongodb.conf", dbpath: "/var/lib/mongodb", logappend: "true", logpath: "/var/log/mongodb/mongodb.log" }
 
-To automate startup (required ?) :
+To automate startup (required ??) :
 
     update-rc.d mongodb defaults
 
@@ -39,13 +33,24 @@ To automate startup (required ?) :
     mongo
     db.test.save( { a: 1 } )
     db.test.find()
+    exit
 
 ### configuration :
 
 Edit /etc/mongodb.conf
 
-### FAQ - recover from crash :
-problem : no mongo process, even when trying to start it
+### Notes :
+NB. which version : MongoDB is provided as (.deb) packages within distributions (Ubuntu...), however MongoDB provider 10gen provides more up to date packages, which are therefore chosen.
+(from http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ )
+
+NB. in production, MongoDB 64 bits is required, which will be automatically chosen if you've got a 64 bit system. To make sure : ```uname -m```
+
+NB. to check your system : ```lsb_release -a```
+
+
+## FAQ - recover from crash :
+
+### problem : no mongo process, even when trying to start it
 
 in log /var/log/mongodb/mongodb.log : 
 
