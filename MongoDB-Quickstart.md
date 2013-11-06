@@ -6,7 +6,7 @@ On Ubuntu, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on
 
 On Debian, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-debian/ :
 
-echo 'deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
+    echo 'deb http://downloads-distro.mongodb.org/repo/debian-sysvinit dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
 
 Then for all do :
 
