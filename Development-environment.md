@@ -1,8 +1,17 @@
+The current page gives details about how to set up your development environment.
+
+## System dependencies
+In short :
+
+* **Required** : Oracle's [JDK 7](http://www.oracle.com/technetwork/java/javase/downloads/index.html), [Maven](http://maven.apache.org/docs/2.2.1/release-notes.html), [git](http://help.github.com/set-up-git-redirect), openssh _(for git)_
+
+In details : see below.
+
 ### MongoDB
 See [[MongoDB Quickstart]]
 
 ### Java 7
-Get [JDK 7 from Oracle](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and install it.
+Get [JDK 7 from Oracle](http://www.oracle.com/technetwork/java/javase/downloads/index.html), unpack and install it, setup the JAVA_HOME environment variable to target it (on Linux, in ~/.bashrc or on Ubuntu & Debian using alternatives).
 
 Or from command line only : on Debian Wheezy do
 
@@ -25,7 +34,49 @@ Or from command line only : on Debian Wheezy do
     # test
     java -version
 
-### FAQ
+### Maven
+(requires Java)
+
+* get and install the [latest Maven 3.0.x](http://maven.apache.org/docs/3.0.5/release-notes.html). For instance on Linux :
+
+    wget http://apache.crihan.fr/dist/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz -O /tmp/apache-maven-3.0.5-bin.tar.gz
+    tar xfz /tmp/apache-maven-3.0.5-bin.tar.gz ~/.
+
+* including setup of its environment variables : MAVEN_HOME, PATH but also MAVEN_OPTS (to increase memory, which is required ; or to setup debugging). For instance on Linux, edit your ~/.bashrc :
+
+    export MAVEN_HOME=~/dev/apache-maven-3.0.5
+    export PATH=$MAVEN_HOME/bin:$PATH
+    export MAVEN_OPTS="-XX:MaxPermSize=128m $MAVEN_OPTS"
+    #export MAVEN_OPTS="-Xmx512m $MAVEN_OPTS"
+    #export MAVEN_OPTS="-Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,address=8002,server=y,suspend=n"
+
+* if running it from Eclipse, configure it in Eclipse as an "external installation" of Maven
+* tested on maven 3.0.4 & 3.0.5
+
+### Git
+In order to learn how to set up Git, see: http://help.github.com/set-up-git-redirect
+
+If you don't have one, you need to generate your ssh identity.
+
+Linux : 
+
+    ssh-keygen -t dsa  
+
+Windows (in the cygwin shell):
+
+    ssh-user-config  
+
+And copy the generated .ssh/ files to your home, and there in ssh/ because eclipse needs it, see 
+http://www.slideshare.net/loianeg/using-the-egit-eclipse-plugin-with-git-hub-2578587
+
+Then copy the public key contents to your online github profiles' SSH keys, as described at https://help.github.com/articles/generating-ssh-keys .
+
+More at http://inside.mines.edu/~gmurray/HowTo/sshNotes.html
+
+* **See also [Git quickstart](https://github.com/easysoa/EasySOA/wiki/Git-Quickstart)**
+
+
+## FAQ
 
 **To allow hot code replacement in Tomcat** (for seemless debug & patch from remote debugger) :
 
