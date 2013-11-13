@@ -1,8 +1,3 @@
-Questions
-
-
-L’idée est de comprendre la correspondance entre les fonctions décrites dans le D1.2 et les API, ou de justifier les différences (afin d’adapter le D1.2 et d’expliquer ce que nos avons décidé de changer)
-
 
 - Comment gère-t-on les langues : faut-il systèmatiquement enrichir les modèles ?
 Today, you have to create a Map field mapping languages (fr, en...) to traductions.
