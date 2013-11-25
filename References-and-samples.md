@@ -1,17 +1,22 @@
-## Service provider adoption references
+## Service provider references
 Here is a list of Service Providers that have started adopting Datacore.
 
 ### Open Wide's Citizen Kin
+Status (20131125) : consumes Datacore through CXF client, sample models & data
+
 Screenshot of Citizen Kin application :
 
 Models of test forms :
 
-
 ### Marka's Investment Promotion
-Models, as defined by Open Wide :
+Status (20131120) : sample models & data
 
+Models, as defined by Open Wide :
+* JSON definition : (put it there)
+* [Java definition]([MarkaInvestModel](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/MarkaInvestModel.java)) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/MarkaInvestData.java)
 
 ## Sample Models
-Here is a list of example Models and their sample data.
+Here is a list of example Models (defined in Java) and their sample data.
 
-[City and Country sample]()
+* [Car & motorcycle Brands](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/BrandCarMotorcycleModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/BrandCarMotorcycleModel.java)
+* [City and Country](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/CityCountrySample.java)
