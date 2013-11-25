@@ -1,3 +1,5 @@
+Here are Datacore adoption references, along with simpler demonstration samples.
+
 ## Service provider references
 Here is a list of Service Providers that have started adopting Datacore.
 
