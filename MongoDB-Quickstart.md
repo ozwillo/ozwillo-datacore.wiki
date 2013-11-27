@@ -1,6 +1,6 @@
 ## Installation :
 
-### Install on Linux :
+### Install on Linux Ubuntu or Debian :
 On Ubuntu, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ :
 
     echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
@@ -27,6 +27,23 @@ This should display the following start trace (or look in /var/log/mongodb/mongo
 To automate startup (required ??) :
 
     update-rc.d mongodb defaults
+
+### Install on Linux Centos 6 :
+As said at http://lancegatlin.org/tech/centos-6-install-mongodb , create /etc/yum.repos.d/10gen.repo :
+
+    [10gen]
+    name=10gen Repository
+    baseurl=http://downloads-distro.mongodb.org/repo/redhat/os/x86_64
+    gpgcheck=0
+
+Then do :
+
+    # install
+    sudo yum install mongo-10gen mongo-10gen-server
+    # start
+    sudo service mongod start
+    # auto startup
+    sudo chkconfig mongod on
 
 ### test :
 
