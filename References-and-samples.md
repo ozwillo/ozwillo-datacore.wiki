@@ -14,12 +14,15 @@ Backoffice app - Election List form - Home
 
 Backoffice app - Election List form - looking up users to add as backoffice agents
 [[img/20131127 gru/OsasisGRUBackElecSearchAgent.png]]
-(queries the Datacore for users that might be added, using Javascript, see)
+(queries the Datacore for users that might be added, using Javascript, [see source](https://github.com/pole-numerique/oasis-gru/blob/master/oasis-gru-parent/oasis-gru-webapps/oasis-gru-webapps-back/src/main/webapp/WEB-INF/jsp/permissions.jsp))
 
 Models of test forms :
 * sample.citizenkin.procedure : forms / procedures
 * sample.citizenkin.user : backoffice agents
-both defined in 
+
+Model definitions :
+* JSON definition : (put it there)
+* [Java definition]([MarkaInvestModel](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/CitizenKinModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/CitizenKinData.java)
 
 ### Marka's Investment Promotion
 Status (20131120) : sample models & data
