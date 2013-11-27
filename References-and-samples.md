@@ -8,13 +8,18 @@ Status (20131125) : consumes Datacore through CXF client, sample models & data
 
 Screenshot of Citizen Kin application :
 
-Election List form - Home
+Backoffice app - Election List form - Home
 [[img/20131127 gru/OsasisGRUBackElecHome.png]]
+(lists backoffice agents that are allowed to process the form)
 
-Election List form - looking up users to add as backoffice agents
+Backoffice app - Election List form - looking up users to add as backoffice agents
 [[img/20131127 gru/OsasisGRUBackElecSearchAgent.png]]
+(queries the Datacore for users that might be added, using Javascript, see)
 
 Models of test forms :
+* sample.citizenkin.procedure : forms / procedures
+* sample.citizenkin.user : backoffice agents
+both defined in 
 
 ### Marka's Investment Promotion
 Status (20131120) : sample models & data
