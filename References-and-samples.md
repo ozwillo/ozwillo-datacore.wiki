@@ -29,10 +29,10 @@ Status (20131120) : sample models & data
 
 Models, as defined by Open Wide :
 * JSON definition : (put it there)
-* [Java definition]([MarkaInvestModel](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/MarkaInvestModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/MarkaInvestData.java)
+* [Java definition]([MarkaInvestModel](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/MarkaInvestModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/MarkaInvestData.java)
 
 ## Sample Models
 Here is a list of example Models (defined in Java) and their sample data.
 
-* [Car & motorcycle Brands](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/BrandCarMotorcycleModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/BrandCarMotorcycleModel.java)
-* [City and Country](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/CityCountrySample.java)
+* [Car & motorcycle Brands](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/BrandCarMotorcycleModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/BrandCarMotorcycleModel.java)
+* [City and Country](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/CityCountrySample.java)
