@@ -22,7 +22,7 @@ Models of test forms :
 
 Model definitions :
 * JSON definition : (put it there)
-* [Java definition]([MarkaInvestModel](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/CitizenKinModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/sample/CitizenKinData.java)
+* [Java definition]([MarkaInvestModel](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/CitizenKinModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/CitizenKinData.java)
 
 ### Marka's Investment Promotion
 Status (20131120) : sample models & data
