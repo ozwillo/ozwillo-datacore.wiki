@@ -30,21 +30,35 @@ Models, as defined by Open Wide :
 * [Java definition](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/MarkaInvestModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/MarkaInvestData.java)
 
 ### IGN Commune, land plot & cityhalls
-Status (20131120) : sample models but not fully linked nor enriched by cityhalls, data only for Departement & Commune
+Status (20131206) : sample models but not fully linked, a little bit enriched by cityhalls (as data layers), data only for Departement & Commune
 
 Models :
 * ign.departement
 * ign.canton
 * ign.commune > ign.departement
 * ign.arrondissement > ign.commune
-* ign.division
-* ign.localisant
+* ign.division (cadastrale)
+* ign.localisant (parcellaire)
 * ign.parcelle
 * cityhall.ign.parcelle (mixin type added to model type ign.parcelle)
 
 Models, as defined by Open Wide :
 * JSON definition : (put it there)
 * [Java Model definition and some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/IgnCityhallSample.java)
+
+### Alternative Tourism, another App's Place and shared address mixin type
+Status (20131206) : only small subset of models & data, to show how to share fields using a mixin type.
+
+Models :
+* oasis.address (mixin)
+* altTourism.placeKind ex. hotel, winery, monastery
+* altTourism.place
+* my.app.place
+
+Models, as defined by Open Wide :
+* JSON definition : (put it there)
+* [Java Model definition and some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/AltTourismPlaceAddressSample.java)
+
 
 ## Sample Models
 Here is a list of example Models (defined in Java) and their sample data.
