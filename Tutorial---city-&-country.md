@@ -13,13 +13,14 @@ lists data resources that are of the sample.city.city type (there are 3 example 
 
 PUT http://srv2-polenum.fingerprint-technologies.net/dc/type/sample.city.city/France/Lyon
 updates the Lyon city with the information provided in request body, ex. :
-{
-    "uri": "http://data.oasis-eu.org/dc/type/sample.city.city/France/Lyon",
-    "version": 1, /* must be the latest one */
-    "inCountry": "http://data.oasis-eu.org/dc/type/sample.city.country/France",
-    "name": "Lyon",
-    "populationCount": 500001
-}
+
+    {
+        "uri": "http://data.oasis-eu.org/dc/type/sample.city.city/France/Lyon",
+        "version": 1, /* must be the latest one */
+        "inCountry": "http://data.oasis-eu.org/dc/type/sample.city.country/France",
+        "name": "Lyon",
+        "populationCount": 500001
+    }
 
 GET http://srv2-polenum.fingerprint-technologies.net/dc/type/sample.city.city/France/Lyon
 shows the updated version of Lyon.
