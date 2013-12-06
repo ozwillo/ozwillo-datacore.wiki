@@ -29,6 +29,23 @@ Models, as defined by Open Wide :
 * JSON definition : (put it there)
 * [Java definition](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/MarkaInvestModel.java) and [some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/MarkaInvestData.java)
 
+### IGN Commune, land plot & cityhalls
+Status (20131120) : sample models but not fully linked nor enriched by cityhalls, data only for Departement & Commune
+
+Models :
+* ign.departement
+* ign.canton
+* ign.commune > ign.departement
+* ign.arrondissement > ign.commune
+* ign.division
+* ign.localisant
+* ign.parcelle
+* cityhall.ign.parcelle (mixin type added to model type ign.parcelle)
+
+Models, as defined by Open Wide :
+* JSON definition : (put it there)
+* [Java Model definition and some sample data](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/main/java/org/oasis/datacore/sample/IgnCityhallSample.java)
+
 ## Sample Models
 Here is a list of example Models (defined in Java) and their sample data.
 
