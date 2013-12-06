@@ -1,6 +1,5 @@
-
-- Comment gère-t-on les langues : faut-il systèmatiquement enrichir les modèles ?
-Today, you have to create a Map field mapping languages (fr, en...) to traductions.
+- How do you handle languages : Comment gère-t-on les langues : faut-il systèmatiquement enrichir les modèles ?
+Today, you have to create a Map field mapping languages (fr, en...) to translations.
 Additional features can be done, depending on which ones are first useful : default language (specified at model or mixin type level, or even on each field definition ?), in a form closer to RDF quads… But beware, on our experience at Open Wide, too advanced internalization features bring more bad than good and are in the end never used.
 
 - Si un provider doit ajouter une propriété à un objet, doit-on forcément enrichir le modèle ? Quel est l’impact sur les autres utilisateurs du modèle ?
