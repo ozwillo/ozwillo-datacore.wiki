@@ -1,5 +1,8 @@
 Here are Datacore adoption references, along with simpler demonstration samples.
 
+To try them out using the Datacore API Swagger user interface, enter one of the given Model names as "type" parameter of a GET /dc/type/{type} request and click on the "Try it out" button below. This will list instances that are of this Model type.
+
+
 ## Service provider references
 Here is a list of Service Providers that have started adopting Datacore.
 
@@ -24,6 +27,18 @@ Model definitions :
 
 ### Marka's Investment Promotion
 Status (20131120) : sample models & data
+
+Models :
+* sample.marka.company > field, city, country
+* sample.marka.field
+* sample.marka.sector
+* sample.marka.country
+* sample.marka.city > country
+* sample.marka.user > companies
+* sample.marka.investor > user, types, sectors
+* sample.marka.investor_type
+* sample.marka.cost
+* sample.marka.planned_investment_assistance_request > company, sectors
 
 Models, as defined by Open Wide :
 * JSON definition : (put it there)
