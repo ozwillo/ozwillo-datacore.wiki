@@ -1,10 +1,11 @@
-- How do you handle languages : Comment gère-t-on les langues : faut-il systèmatiquement enrichir les modèles ?
+- How do you handle languages, do we have to define them in Models each time ?
 Today, you have to create a Map field mapping languages (fr, en...) to translations.
 Additional features can be done, depending on which ones are first useful : default language (specified at model or mixin type level, or even on each field definition ?), in a form closer to RDF quads… But beware, on our experience at Open Wide, too advanced internalization features bring more bad than good and are in the end never used.
 
-- Si un provider doit ajouter une propriété à un objet, doit-on forcément enrichir le modèle ? Quel est l’impact sur les autres utilisateurs du modèle ?
+- When a service provider wants to add a property to an object, is it mandatory to enrich the Model with it ? what is the impact on other users of this Model ?
 No, it is not required to enrich the reified model (“model type”) to add a property (field) to an object, one can merely add a mixin (“mixin type” or aspect), which is not required to be declared at model level but only on each data resource (however, to allow only some mixins at model level could be an example of governance feature).
 Note that Mixins are not fully working yet, nor demonstrated in examples available in the online API.
+Note that Model changes will be handled using a version field, the same way Resource changes are. Models will also have a majorVersion field (or name suffix) for backward-incompatible changes, allowing Resources to specify which old Model it complies with (with backward compatible changes, old Resources can obviously use the new Model without problems).
 
 - Dans l’exemple donnée pour les modèles, comment sont liés la propriété inCountry d’une city, et les objets du type country ?
 A city’s inCountry field contains the URI of a data resource of the country type. Existence of this resource is checked, and its type will also be in the near future (meaning there will be an additional resourceType=country attribute in the Model of the city.inCountry field).
