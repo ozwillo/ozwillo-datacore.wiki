@@ -82,3 +82,68 @@ More at http://inside.mines.edu/~gmurray/HowTo/sshNotes.html
 **To allow hot code replacement in Tomcat** (for seemless debug & patch from remote debugger) :
 
 add reloadable="true" to the root Context XML element of conf/context.xml . BUT don't do this in production, as said at http://tomcat.10.x6.nabble.com/How-to-hot-swap-classes-td2140613.html .
+
+
+## Continuous integration
+It uses Open Wide's CI platform, which is only available internally.
+
+### Jenkins
+As always in Jenkins, start by copying an existing, recent sonar job
+* maven 3, Java 7
+* for tests, install MongoDB on CI server (see [[MongoDB Quickstart]])
+
+### Code coverage using Sonar and cobertura
+
+The goal is to make the "code coverage" sonar stat go beyond 0%.
+
+#### Code coverage - maven
+Create a "sonar" profile and add the cobertura maven plugin to its build.
+default conf is OK :
+
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>cobertura-maven-plugin</artifactId>
+            <version>2.6</version>
+          </plugin>
+
+**BEWARE** additional configuration (configuration : check, execution : clean in clean phase, instrument in process-classes phase) may lead to error when executed in Jenkins sonar post-build action :
+NoClassDefFoundError: net/sourceforge/cobertura/coveragedata/TouchCollector
+
+optionally, it may be added to the reporting element :
+
+      <reporting>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>cobertura-maven-plugin</artifactId>
+            <version>2.6</version>
+            <configuration>
+              <formats>
+                <format>html</format>
+                <format>xml</format>
+              </formats>
+            </configuration>
+            <reportSets>
+              <reportSet>
+                <reports>
+                  <report>report-only</report>
+                </reports>
+              </reportSet>
+            </reportSets>
+          </plugin>
+        </plugins>
+      </reporting>
+
+#### Code coverage - Jenkins
+start by copying an existing, recent sonar job
+
+check that it has a "sonar" post-build action with its sonar-specific maven execution :
+* WITH COBERTURA plugin enabled (i.e. its profile enabled etc.), else there will be no coverage
+* tests have to be run
+* (with enough memory etc.)
+
+On the opposite, tests are useless in the "main" maven build (but with cobertura ??) so they can be disabled there.
+
+#### Code coverage - Sonar
+=> OK 59% !
+
