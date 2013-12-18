@@ -1,8 +1,8 @@
----++ Infrastructure requirements of OASIS
+## Infrastructure requirements of OASIS
 
 The following requirements will be completed step by step as the project goes forward.
 
----+++ Datacore deployment architecture
+### Datacore deployment architecture
 Datacore's MongoDB storage is replicated for resilience and high availability, and sharded to allow to scale writes. Application servers are stateless (or as if, by using web caches), and they must be clustered to provide high availability.
 
 Software is computing-bound while database is IO-bound, but both consume RAM, especially the latter. Therefore software will classically be on different VMs, which will also allow scaling independently data and software.
@@ -15,7 +15,7 @@ In Datacore, pieces of data should be near their biggest users, which often mean
 
 In addition, each geographically distributed shard has to be fronted by similarly geographically distributed Datacore API application servers, and all of them have to be fronted by routers that respect geographical distribution, i.e. that deduces target shard from the HTTP request (shard tag ex. in URL of GET Data Resource, possibly even extracted from HTTP parameters of GET Data query) if any (some queries are cross shard, and possibly some piece of data have no geographical repartition).
 
----+++ VM requirements
+### VM requirements
 Besides the following requirements, additional VMs may be required on demand for testing purpose.
 
 In a first phase, only on-demand VMs (as offered by Reply at Valence workshop in September) will be required.
@@ -45,7 +45,7 @@ Other deployment environments might be required, but few seem necessary. Here is
 * performance testing environment : before production is live, the production environment will be used for that. Later, the platform integration environment may be used for that, or specific environments be designed for specific performance campaigns.
 * end user i.e. demonstration environment : the actual OASIS is the best demonstration there is.
 
----+++ Monitoring and scalability requirements
+### Monitoring and scalability requirements
 Monitoring is paramount to achieve elasticity, because it crucially allows to know when OASIS has to be scaled up.
 
 Scaling up is achieved
@@ -62,7 +62,7 @@ Reply is expected to design the monitoring architecture to gather the technical 
 Application-level KPIs (such as number of users, number of piece of Data of each type and overall average, biggest piece of Data & type & user...) must be provided by application providers, that is Open Wide (Datacore) and Atol (Kernel Service, Social Graph).
 All KPIs must be gathered in a single monitoring UI, whose (infrastructure and application) architecture is to be designed together by all KPI providers (that is Reply, Atol and Open Wide), so that it allows easily (but not necessarily graphically, ex. scripting) to set up alerts, to highlight some KPIs rather than others and to add new ones (assuming they are already provided by infrastructure or application).
 
----+++ Backup and high availability
+### Backup and high availability
 Backup is achieved by live replication of data. Therefore being able to replace faulty data VMs in a timely manner is paramount. Reply will design an appropriate answer, which includes SLA and KPIs such as Time to repair, but possibly also requiring at least 2 additional replica data VM rather than a single one in addition to the master one.
 
 However, some backup is required to get a copy of all or some data to feed other environments with meaningful business data. Indeed, especially with a generic business (meta)model such as Datacore's, the only meaningful enough data is the production data (or at least the end user staging environment data, but this one should also be fed from production). Whether it is done by snapshotting at VM level (which MongoDB allows) and copying all production VMs to a new environment, or by database commands (ex. MongoDB slave mechanism, rather than mongodump), or application utilities that ease export (because those procedures require additional operations, such as temporarily disabling MongoDB's own load balancer ; useful ones are Open Source, ex. Wordnik's), or several of those methods at once, will be studied by infrastucture and application providers together. The chosen design will then be put in place, documented and up to some point automated as well.
@@ -73,5 +73,5 @@ High availability is achieved :
 * at data level, by live replication and sharding of data.
 * at web service level, by putting in front of each shard its own load balanced cluster of stateless application server nodes.
 
----+++ Others
+### Others
 For other topics such as security, elasticity, service levels, see Christophe Blanchot's "OASIS Infrastructure - Work to do" document.
