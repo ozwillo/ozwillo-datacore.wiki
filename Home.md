@@ -10,3 +10,4 @@
 * [[MongoDB Quickstart]]
 * [[Development Environment]]
 * [[Deployment Architecture]]
+* [[How to authenticate to Kernel OAuth2]]
