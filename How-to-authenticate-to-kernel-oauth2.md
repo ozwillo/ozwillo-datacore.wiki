@@ -16,7 +16,12 @@ Je pourrais créer des access tokens "à la main" pour les tests (et qui n'expir
          --data-urlencode code=${code}                                          \
          https://oasis-demo.atolcd.com/a/token
 
-Note: redirect_uri doit être strictement identique dans les 2 requêtes; et le code retourné par la première requête n'est valide que pendant 1 minute. L'access token est ensuite valide pendant 1 heure. Vous pouvez demander un refresh token avec le scope "offline_access", ça simplifie la récupération d'un nouvel access token une fois le premier expiré:
+Note: redirect_uri doit être strictement identique dans les 2 requêtes; et le code retourné par la première requête n'est valide que pendant 1 minute. L'access token est ensuite valide pendant 1 heure.
+
+
+## How to refresh an (expirable, not expired) access token
+(from tbroyer mail answer to agiraudon, TODO translate & clean)
+Vous pouvez demander un refresh token avec le scope "offline_access", ça simplifie la récupération d'un nouvel access token une fois le premier expiré:
 
 curl --include --basic --user 29ef97c0-bb33-4f96-be22-3fd480e05d5f:password \
      --data-urlencode grant_type=refresh_token                              \
