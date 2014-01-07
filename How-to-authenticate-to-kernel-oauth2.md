@@ -1,8 +1,8 @@
----++ Introduction
+## Introduction
 reference : Atol worskhop slides https://docs.google.com/presentation/d/1v3bFXRlW4xQ6nFv99eV9e6BhIx3i6T0sDBcqR9Pq3tw/edit#slide=id.ge7563015_121
 
 
----++ How to get an access token manually
+## How to get an access token manually
 (from tbroyer mail answer to agiraudon, TODO translate & clean)
 
 Je pourrais créer des access tokens "à la main" pour les tests (et qui n'expirent jamais, par exemple), mais je pense que le mieux serait de les générer à l'aide du Service Provider que je vous avais créé. À savoir:
