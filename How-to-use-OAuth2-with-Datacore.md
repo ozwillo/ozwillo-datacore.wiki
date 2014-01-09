@@ -23,8 +23,7 @@ curl -H "Authorization: Bearer eyJfdHlwZSI6Ii5BY2Nlc3NUb2tlbiIsImlkIjoiOTlhNzBhY
 zNS00Y2MwLTlkMzEtZGRkZTFlODc0MTU5IiwiY3JlYXRpb25UaW1\
 lIjoxMzg5Mjc2ODIwNDcxLCJ0MwLWJiMzMtNGY5Ni1iZTIyLTNmZD\
 Q4MGUwNWQ1ZiIsInNjb3BlSWRzIjpbImRhdGFjb3JlIiwib3Blbmlk\
-Il0sInJlZnJlc2hUb2tlbklkIjpudWxsfQ" \
-http://localhost:8080/dc/type/sample.marka.city
+Il0sInJlZnJlc2hUb2tlbklkIjpudWxsfQ" http://localhost:8080/dc/type/sample.marka.city
 [
    {
       "uri":"http://data-test.oasis-eu.org/dc/type/sample.marka.city/1",
