@@ -11,3 +11,4 @@
 * [[Development Environment]]
 * [[Deployment Architecture]]
 * [[How to authenticate to Kernel OAuth2]]
+* [[How to use OAuth2 with Datacore]]
