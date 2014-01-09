@@ -9,8 +9,10 @@ This parameter's value will be : Bearer **access_token**
 Here are 2 examples showing a failed authentication with a wrong token, and a successful one.
 
 **Failed attempt (access_token = dlkskdjqkjfkld)**
-```curl -H "Authorization: Bearer dlkskdjqkjfkld" http://localhost:8080/dc/type/sample.marka.city
-{"error":"invalid_token","error_description":"dlkskdjqkjfkld"}```
+```
+curl -H "Authorization: Bearer dlkskdjqkjfkld" http://localhost:8080/dc/type/sample.marka.city
+{"error":"invalid_token","error_description":"dlkskdjqkjfkld"}
+```
 
 **Successful attempt**
 curl -H "Authorization: Bearer eyJfdHlwZSI6Ii5BY2Nlc3NUb2tlbiIsImlkIjoiOTlhNzBhYzItZDkzNS00Y2MwLTlkMzEtZGRkZTFlODc0MTU5IiwiY3JlYXRpb25UaW1lIjoxMzg5Mjc2ODIwNDcxLCJ0MwLWJiMzMtNGY5Ni1iZTIyLTNmZDQ4MGUwNWQ1ZiIsInNjb3BlSWRzIjpbImRhdGFjb3JlIiwib3BlbmlkIl0sInJlZnJlc2hUb2tlbklkIjpudWxsfQ" http://localhost:8080/dc/type/sample.marka.city
