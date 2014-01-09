@@ -9,14 +9,14 @@ Here are 2 examples showing a failed authentication with a wrong token, and a su
 
 **Failed attempt (<access_token> = dlkskdjqkjfkld)**
 `curl -H "Authorization: Bearer dlkskdjqkjfkld" http://localhost:8080/dc/type/sample.marka.city -v
-* About to connect() to localhost port 8080 (#0)
-*   Trying 127.0.0.1... connected
-> GET /dc/type/sample.marka.city HTTP/1.1
-> User-Agent: curl/7.22.0 (i686-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
-> Host: localhost:8080
-> Accept: */*
-> Authorization: Bearer dlkskdjqkjfkld
-> 
+About to connect() to localhost port 8080 (#0)
+Trying 127.0.0.1... connected
+GET /dc/type/sample.marka.city HTTP/1.1
+User-Agent: curl/7.22.0 (i686-pc-linux-gnu) libcurl/7.22.0 OpenSSL/1.0.1 zlib/1.2.3.4 libidn/1.23 librtmp/2.3
+Host: localhost:8080
+Accept: */*
+Authorization: Bearer dlkskdjqkjfkld
+ 
 < HTTP/1.1 401 Non-Autoris
 < Server: Apache-Coyote/1.1
 < Cache-Control: no-store
