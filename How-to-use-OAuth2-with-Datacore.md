@@ -10,6 +10,7 @@ Here are 2 examples showing a failed authentication with a wrong token, and a su
 
 **Failed attempt (access_token = dlkskdjqkjfkld)**
 `curl -H "Authorization: Bearer dlkskdjqkjfkld" http://localhost:8080/dc/type/sample.marka.city
+
 {"error":"invalid_token","error_description":"dlkskdjqkjfkld"}`
 
 **Successful attempt**
