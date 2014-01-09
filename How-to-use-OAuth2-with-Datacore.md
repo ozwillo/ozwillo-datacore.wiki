@@ -1,6 +1,7 @@
 OAuth2 Authentication is activated on the Datacore API.
 
 The Datacore is considered as a resource server so you must fill the Authorization header with the access_token retrieved from OASIS OAuth Authorization Endpoint to be able to operate with it.
+**Access is granted only if you have the scope [datacore]**
 
 To do that you have to fill the header of your request with an Authorization parameter.
 
