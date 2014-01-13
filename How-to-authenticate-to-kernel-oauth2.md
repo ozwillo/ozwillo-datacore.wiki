@@ -20,17 +20,17 @@ Note: redirect_uri doit être strictement identique dans les 2 requêtes; et le 
 
 Retour (repris de la présentation Auth sept workshop google doc) :
 
-   {
-      "active": true, // is valid
-      "sub": "113945685385052458154", // user id
-      "sub_groups" : ..., // (organization and user ?) groups NOT YET
-      "aud": "s6BhdRkqt3",
-      "iat": 1370271794, // creation date, convert it on http://www.unixtime.fr
-      "exp": 1370275694, // expires, convert it on http://www.unixtime.fr
-      "scope": "openid profile",
-      "client_id": "s6BhdRkqt3", // application
-      "token_type": "s6BhdRkqt3",
-   }
+    {
+       "active": true, // is valid
+       "sub": "113945685385052458154", // user id
+       "sub_groups" : ..., // (organization and user ?) groups NOT YET
+       "aud": "s6BhdRkqt3",
+       "iat": 1370271794, // creation date, convert it on http://www.unixtime.fr
+       "exp": 1370275694, // expires, convert it on http://www.unixtime.fr
+       "scope": "openid profile",
+       "client_id": "s6BhdRkqt3", // application
+       "token_type": "s6BhdRkqt3",
+    }
 
 
 ## How to refresh an (expirable, not expired) access token
