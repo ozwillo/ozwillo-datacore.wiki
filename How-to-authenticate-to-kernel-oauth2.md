@@ -51,20 +51,23 @@ Vous pouvez demander un refresh token avec le scope "offline_access", ça simpli
          https://oasis-demo.atolcd.com/a/token
 
 ## Response from introspection endpoint (with sub_groups)
-
-{ \
-    "active": true, \
-    "exp": 1389630073, \
-    "iat": 1389626473, \
-    "scope": "datacore", \
-    "client_id": "29ef97c0-bb33-4f96-be22-3fd480e05d5f", \
-    "sub": "bb6ef3d9-a2b2-47d8-92ac-a59001e45ed3", \
-    "token_type": "Bearer", \
-    "sub_groups": [ \
-        "ec6452d5-d852-4f76-a82a-3bd67d748ddd" \
-    ] \
-} \
+```
+{
+    "active": true, 
+    "exp": 1389630073, 
+    "iat": 1389626473, 
+    "scope": "datacore", 
+    "client_id": "29ef97c0-bb33-4f96-be22-3fd480e05d5f",
+    "sub": "bb6ef3d9-a2b2-47d8-92ac-a59001e45ed3", 
+    "token_type": "Bearer",
+    "sub_groups": [ 
+        "ec6452d5-d852-4f76-a82a-3bd67d748ddd" 
+    ] 
+} 
+```
 
 ## Tools
+
 Postman / request manager (POST&GET) via Google Chrome (extension) : https://chrome.google.com/webstore/detail/postman-rest-client/fdmmgilgnpjigdojojpjoooidkmcomcm
+
 RequestBin / if you need to get the result of a webhook or oauth2 request : http://requestb.in/
