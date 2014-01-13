@@ -18,20 +18,34 @@ Je pourrais créer des access tokens "à la main" pour les tests (et qui n'expir
 
 Note: redirect_uri doit être strictement identique dans les 2 requêtes; et le code retourné par la première requête n'est valide que pendant 1 minute. L'access token est ensuite valide pendant 1 heure.
 
+Retour (repris de la présentation Auth sept workshop google doc) :
+
+{
+   "active": true, // is valid
+   "sub": "113945685385052458154", // user id
+   "sub_groups" : ..., // (organization and user ?) groups NOT YET
+   "aud": "s6BhdRkqt3",
+   "iat": 1370271794, // creation date, convert it on http://www.unixtime.fr
+   "exp": 1370275694, // expires, convert it on http://www.unixtime.fr
+   "scope": "openid profile",
+   "client_id": "s6BhdRkqt3", // application
+   "token_type": "s6BhdRkqt3",
+}
+
 
 ## How to refresh an (expirable, not expired) access token
 (from tbroyer mail answer to agiraudon, TODO translate & clean)
 Vous pouvez demander un refresh token avec le scope "offline_access", ça simplifie la récupération d'un nouvel access token une fois le premier expiré:
 
-curl --include --basic --user 29ef97c0-bb33-4f96-be22-3fd480e05d5f:password \
-     --data-urlencode grant_type=refresh_token                              \
-     --data-urlencode refresh_token=${refresh_token}                        \
-     https://oasis-demo.atolcd.com/a/token
+    curl --include --basic --user 29ef97c0-bb33-4f96-be22-3fd480e05d5f:password \
+         --data-urlencode grant_type=refresh_token                              \
+         --data-urlencode refresh_token=${refresh_token}                        \
+         https://oasis-demo.atolcd.com/a/token
 
 Ça permet aussi de demander des access tokens avec moins de "scopes" que l'access token initial (e.g. sans "datacore"):
 
-curl --include --basic --user 29ef97c0-bb33-4f96-be22-3fd480e05d5f:password \
-     --data-urlencode grant_type=refresh_token                              \
-     --data-urlencode refresh_token=${refresh_token}                        \
-     --data-urlencode scope=openid                                          \
-     https://oasis-demo.atolcd.com/a/token
+    curl --include --basic --user 29ef97c0-bb33-4f96-be22-3fd480e05d5f:password \
+         --data-urlencode grant_type=refresh_token                              \
+         --data-urlencode refresh_token=${refresh_token}                        \
+         --data-urlencode scope=openid                                          \
+         https://oasis-demo.atolcd.com/a/token
