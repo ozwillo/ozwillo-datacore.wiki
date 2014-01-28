@@ -101,7 +101,7 @@ Or using Maven command line :
 Add ```-Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,address=8002,server=y,suspend=y``` in the MAVEN_OPTS environment variable (```export MAVEN_OPTS="..."``` in command line shell or in your $HOME/.bashrc )
 
 ### Debug forked tests
-In the surefire plugin conf, set forkMode to "always". To debug forked tests, add ```-Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8000 -Xnoagent"``` to the mvn command line.
+In the surefire plugin conf, set forkMode to "always". To debug forked tests, add ```-Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8002 -Xnoagent"``` to the mvn command line.
 
 ### Maven OutOfMemory errors (not for now)
 Increase maven's memory limits (Heap and / or PermGen space)
