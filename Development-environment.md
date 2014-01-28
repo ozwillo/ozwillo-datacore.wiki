@@ -79,9 +79,35 @@ More at http://inside.mines.edu/~gmurray/HowTo/sshNotes.html
 
 ## FAQ
 
-**To allow hot code replacement in Tomcat** (for seemless debug & patch from remote debugger) :
+### Allow hot code replacement in Tomcat
+(for seemless debug & patch from remote debugger)
 
 add reloadable="true" to the root Context XML element of conf/context.xml . BUT don't do this in production, as said at http://tomcat.10.x6.nabble.com/How-to-hot-swap-classes-td2140613.html .
+
+### Fast build
+To build without downloading artifacts nor executing tests, do :
+    mvn clean install -o -Dmaven.test.skip=true
+
+### Get all sources
+In Eclipse, in Windows > Preferences > Maven, check "Download Artifact sources".
+
+Or using Maven command line :
+    mvn dependency:sources
+
+### Launch a single test
+    mvn -Dtest=*MyClassName install
+
+### Debug tests
+Add ```-Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,address=8002,server=y,suspend=y``` in the MAVEN_OPTS environment variable (```export MAVEN_OPTS="..."``` in command line shell or in your $HOME/.bashrc )
+
+### Debug forked tests
+In the surefire plugin conf, set forkMode to "always". To debug forked tests, add ```-Dmaven.surefire.debug="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8000 -Xnoagent"``` to the mvn command line.
+
+### Maven OutOfMemory errors (not for now)
+Increase maven's memory limits (Heap and / or PermGen space)
+
+* by adding ```-Xmx512m -XX:MaxPermSize=128m``` either in your mvn.sh/.bat or in the MAVEN_OPTS environment variable (```export MAVEN_OPTS="..."``` in command line shell or in your $HOME/.bashrc )
+* or if in Eclipse (especially with an external installation of maven) in Run configuration > JRE parameters
 
 
 ## Continuous integration
