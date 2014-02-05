@@ -1,5 +1,3 @@
-## Datacore deployment architecture
-
 The following requirements will be completed step by step as the project goes forward.
 
 ### Datacore deployment architecture components
