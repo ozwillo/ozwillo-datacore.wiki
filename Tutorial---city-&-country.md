@@ -2,6 +2,8 @@ Here's a Datacore quickstart tutorial using the existing sample (country and cit
 
 Using a web browser, go to http://srv2-polenum.fingerprint-technologies.net and use the online UI to do the following HTTP operations :
 
+**WARNING**: The following URLs won't work because of authentication, rather use the previous one.
+
 GET http://srv2-polenum.fingerprint-technologies.net/dc/model
 lists existing models (including sample.city.country, sample.city.city and sample.city.pointOfInterest), with a sample data resource in their "documentation" field
 
