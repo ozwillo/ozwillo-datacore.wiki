@@ -56,6 +56,17 @@ Then do :
 
 Edit /etc/mongodb.conf
 
+### Journaling
+
+Since version 2.0, journaling is enabled by default for 64-bit builds of mongo.
+
+If you are running a 32-bit build, just add `journal = true` to your configuration file and restart mongod. 
+
+> 32 bit builds are limited to less than 2GB of data (or less with --journal).
+> Note that journaling defaults to off for 32 bit and is currently off.
+> See http://dochub.mongodb.org/core/32bit
+
+
 ### Notes :
 NB. which version : MongoDB is provided as (.deb) packages within distributions (Ubuntu...), however MongoDB provider 10gen provides more up to date packages, which are therefore chosen.
 (from http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/ )
