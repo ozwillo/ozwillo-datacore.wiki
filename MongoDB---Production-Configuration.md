@@ -16,3 +16,8 @@ Things to remember for a production cluster architecture.
 * -u (processes/threads): 32000
 
 Always remember to restart your mongod and mongos instances after changing the ulimit settings to make sure that the settings change takes effect.
+
+# Compacting
+
+Over time, collections in a MongoDB database can become fragmented. In the long run, this can result in your databases taking up more space on disk and in RAM to hold the same amount of data.
+See [Always Be Compacting](http://blog.parse.com/2013/03/26/always-be-compacting/).
