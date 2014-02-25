@@ -1,5 +1,3 @@
-**TODO fully translate it**
-
 ## Concepts
 The Rights API (see also its Swagger online doc UI) allows to set ACLs (Access Control List) on each Resource.
 
@@ -9,37 +7,36 @@ Said groups are provided in "sub_groups" in [the Introspection endpoint's repons
 
 To create such groups, you must use the User Directory API (or Social API, but it's not ready yet) provided by the OASIS Kernel.
 
-Sinon il y a également des ["raccourcis de droits" configurables Model-wide](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/meta/model/DCSecurity.java), pour traiter efficacement les cas par défaut [en skippant les permissions Resource-level](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/security/EntityPermissionEvaluator.java).
+There also are [Model-wide configurable "shortcuts"](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/meta/model/DCSecurity.java) for handling default cases in an efficient way [by skipping Resource-level permissions checking](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/security/EntityPermissionEvaluator.java).
 
 
 ## Examples
-voici aussi une aide pour l'API des droits :
+Here are unit tests that can be useful for understanding the rights API (the testAddRightAndVerify method might be of some help) :
 
 https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/test/java/org/oasis/datacore/rest/server/RightsTest.java
 
-Regarde la méthode testAddRightAndVerify, cela devrait t'aider.
+Here is an explanation with an example :
 
-Pour te faire une explication simple, voici comment cela fonctionne avec un exemple.
+A user Bob has a right list set on him in the Kernel. At our level, this list simply consists in a list of strings. Let's say Bob has the following list of rights : [ "group_a", "group_b" ]
 
-Un utilisateur Bob a une liste de droits sur lui au niveau du Kernel.
-Cette liste de droit n'est ni plus ni moins à notre niveau qu'une liste de String.
-Partons du principe que Bob a la liste de droit suivant : [ "group_a", "group_b" ]
+Now let's look at the Datacore side.
+There are two types of rights : rights on Models (high-level) and rights on resources (low-level).
+For now, the rights API only allows to manage rights on resources.
 
-Maintenant passons côté Datacore.
-Il y a 2 types de droits, les droits sur les Model (haut niveau), les droits sur les ressources (bas niveau).
-L'API de droit permet pour l'instant de ne gérer que les droits sur les ressources.
-Au niveau d'une ressource tu as 3 listes : readers, writers, owners.
-Ces 3 listes correspondent à 3 listes de String que tu peux définir à ta guise via l'API des droits (pas encore possible de le faire au moment ou tu insères une ressource).
-Ces listes sont finalement les mêmes que celle que tu peux trouver sur l'utilisateur, je m'explique.
-Ce que va faire le datacore c'est matcher que chaque droit sur l'utilisateur (e.g. "group_a") est ou non dans une des listes de la ressource (readers, writers, owners).
-Si par exemple une ressource a "group_a" dans sa liste writers, et que Bob a "group_a" dans sa liste de droits, alors Bob aura le droit d'écrire sur cette ressource.
+The rights on a resource are made of three lists : readers, writers, owners.
 
-Pour revenir à ta question sur le u_"utilisateur", c'est un droit mis par défaut par le datacore lorsque l'on crée une ressource.
-Si Bob ayant pour ID 3454-4343-590954 crée une ressource dans le datacore, cette ressource aura dans sa liste owners ceci : [ "u_3454-4343-590954" ].
-Au niveau du kernel il n'y aura pas besoin de définir "u_3454-4343-590954" dans la liste de droit de Bob, cela sera fait automatiquement par le datacore au moment ou l'on complète les infos de l'utilisateur.
-https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/security/DCUserImpl.java <= ligne 56
-Dans le datacore on identifie les users par leur champ "sub" récupéré via le kernel.
+These three lists are lists of strings that can be set as wanted with the rights API of the Datacore (it is not yet possible to do it when the resource is created though).
 
-Pour revenir au niveau des models, tu as différentes listes aussi qui vont contenir des droits (celle ci sont sur le DCSecurity du DCModel) :
-Je te laisse regarder la dessus : https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/meta/model/DCSecurity.java
-Tu as en commentaire exactement ce que permet de faire chaque liste de droit !
+These lists of rights are the same type as those that can be found on users in the Kernel. Meaning that when a user wants to access a resource, the Datacore will determine whether each right of the user (e.g. "group_a", "group_b", etc.) is contained by the rights on the resource (readers, writers, owners).
+
+For instance if a resource has the string "group_a" in its writers list, and Bob has "group_a" in his list of rights in the Kernel, then Bob will have the writing permissions on this resource.
+
+There are also "user" groups prefiwed with "u_" which are special rights set up by default by the datacore when a resource is created. When Bob (whose ID is 3454-4343-590954) creates a resource in the datacore, the list of owners of that resource will automatically be set to [ "u_3454-4343-590954" ]. At kernel level, there will be no need to define "u_3454-4343-590954" in Bob's rights list as the Datacore will do it automatically when user infos are filled in.
+
+https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/security/DCUserImpl.java <= line 56
+
+In the Datacore, users are identified by their field "sub" read from the Kernel.
+
+Finally, concerning rights on Models, in the same way there are several lists that contain rights (those are on DCSecurity of DCModel). See the comments on the code below that explain precisely what each permission does :
+
+https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/meta/model/DCSecurity.java
