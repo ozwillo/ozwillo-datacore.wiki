@@ -12,3 +12,4 @@
 * [[Deployment Architecture]]
 * [[How to authenticate to Kernel OAuth2]]
 * [[How to use OAuth2 with Datacore]]
+* [[How to use Rights API and setup permissions]]
