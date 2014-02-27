@@ -1,5 +1,3 @@
-A pragmatic Semantic Web approach
----------------------------------
 Goals :
 
 * RDF compatible
