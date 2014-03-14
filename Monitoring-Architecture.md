@@ -1,3 +1,5 @@
+![Monitoring Architecture](http://cloud.unicoda.com/public.php?service=files&t=aaac092a496096549a621d5c3c5d527f&download)
+
 ##Riemann
 
 [Riemann](http://riemann.io/) can aggregate data coming from events.
@@ -22,4 +24,21 @@ Other possibility, each Logstash directly send data to Atol's Elasticsearch.
 
 ##Redis
 
-A [Redis](http://redis.io/) might be needed before the logstash indexer, so that shippers do not send logs directly to the indexer. 
+A [Redis](http://redis.io/) might be needed before the logstash indexer, so that shippers do not send logs directly to the indexer. It acts as a broker.
+
+##Mongo Tools
+
+####mongostat
+
+[Mongostat](http://docs.mongodb.org/manual/reference/program/mongostat/) provides informations about a each cluster's node, like number of query, insert, delete, page fault, ... Comes with the built-in possibility to get results over a period.
+Current version has a bug when using parameter *--rowcount* with --discover. This has been corrected on master.
+
+####mongosniff
+
+[Mongosniff](http://docs.mongodb.org/manual/reference/program/mongosniff/) provides access to all activities for a given mongo. So it is possible to see every query passing through a query router (mongos).
+However, possible outputs are just sdout or logging everything to a file.
+In addition, it is not included in any package (to check) and should be build using MongoDB source code.
+
+####Mongo Monitoring Service (MMS)
+
+[MMS](https://mms.mongodb.com/) provides a clear view of the state of a cluster. Data similar to what mongostat offers can be accessed in a web interface for each node. It is possible to configure email alerts. 
