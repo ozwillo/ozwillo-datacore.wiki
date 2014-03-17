@@ -41,4 +41,18 @@ In addition, it is not included in any package (to check) and should be build us
 
 ####Mongo Monitoring Service (MMS)
 
-[MMS](https://mms.mongodb.com/) provides a clear view of the state of a cluster. Data similar to what mongostat offers can be accessed in a web interface for each node. It is possible to configure email alerts. 
+[MMS](https://mms.mongodb.com/) provides a clear view of the state of a cluster. Data similar to what mongostat offers can be accessed in a web interface for each node. It is possible to configure email alerts.
+
+
+##Metrics
+
+####Cluster related:
+* Storage
+* Memory
+* CPU
+* Network
+* Application Metrics
+
+####System Performance:
+* Peak Usage
+* Min/avg Usage
