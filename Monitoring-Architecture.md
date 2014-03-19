@@ -43,6 +43,11 @@ In addition, it is not included in any package (to check) and should be build us
 
 [MMS](https://mms.mongodb.com/) provides a clear view of the state of a cluster. Data similar to what mongostat offers can be accessed in a web interface for each node. It is possible to configure email alerts.
 
+##Java Probes
+
+We'll have probes in Java, particularly in LdpEntityQueryServiceImpl and/or in ResourceService.
+One probe in LdpEntityQueryServiceImpl sends queries done by users to Riemann so that it can be aggregate.
+The other probes sends data to the AuditLog Endpoint like Resource/Entity requested, scopes, user rights, user id, request method...
 
 ##Metrics
 
