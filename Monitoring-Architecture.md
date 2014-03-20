@@ -61,3 +61,9 @@ The other probes sends data to the AuditLog Endpoint like Resource/Entity reques
 ####System Performance:
 * Peak Usage
 * Min/avg Usage
+
+## Indicators
+TODO alerts : scripted in Riemann, else where ? web components to display & configure them  ??
+TODO live indicators : might be maintained live in Riemann, ready to be accessed by web display component
+TODO web components to display indicators : graphite... ?
+TODO indicators history : i.e. long term storage, stats & display : where, by what ?
