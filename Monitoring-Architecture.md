@@ -1,4 +1,4 @@
-![Monitoring Architecture](http://cloud.unicoda.com/public.php?service=files&t=aaac092a496096549a621d5c3c5d527f&download)
+![Monitoring Architecture](img/archiMonitoring2.png)
 
 ##Riemann
 
