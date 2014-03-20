@@ -1,5 +1,7 @@
 ![Monitoring Architecture](img/archiMonitoring2.png)
 
+Some of the tools have been assessed at [[Monitoring Component Assessment]]
+
 ##Riemann
 
 [Riemann](http://riemann.io/) can aggregate data coming from events.
@@ -11,7 +13,7 @@ It would also be possible to measure an average CPU load (or other relevant metr
 
 We will have two different type of [Logstash](http://logstash.net/): shipper and indexer.
 Shippers will read logs from each mongo process and/or other relevant log files and send data to the indexer. The logstash responsible for indexing logs will receive logs coming from the other logstash and process them to Elasticsearch.
-
+Performance Test
 Other possibility, each Logstash directly send data to Atol's Elasticsearch.
 
 ##Elasticsearch
@@ -63,7 +65,15 @@ The other probes sends data to the AuditLog Endpoint like Resource/Entity reques
 * Min/avg Usage
 
 ## Indicators
-TODO alerts : scripted in Riemann, else where ? web components to display & configure them  ??
-TODO live indicators : might be maintained live in Riemann, ready to be accessed by web display component
-TODO web components to display indicators : graphite... ?
-TODO indicators history : i.e. long term storage, stats & display : where, by what ?
+**TODO** alerts : scripted in Riemann, else where ? web components to display & configure them  ??
+
+**TODO** live indicators : might be maintained live in Riemann, ready to be accessed by web display component
+
+**TODO** web components to display indicators : graphite... ?
+
+**TODO** indicators history : i.e. long term storage, stats & display : where, by what ?
+
+##Benchmarking the Architecture
+Using tools assets at [[Performance Test]]
+By using realistic scenario.
+**TODO**: Define them with the help of service providers and users. Inspired by initial KPI to be gathered in June.
