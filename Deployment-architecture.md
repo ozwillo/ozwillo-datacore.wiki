@@ -43,6 +43,8 @@ Monitored Key Performance Indicators (KPIs) break up in two categories :
 All KPIs must be gathered in a single monitoring UI, whose (infrastructure and application) architecture is to be designed together by all KPI providers (that is IT Governance, Atol and Open Wide), so that it allows easily (but not necessarily graphically, ex. scripting) to set up alerts, to highlight some KPIs rather than others and to add new ones (assuming they are already provided by infrastructure or application).
 
 ### Gathering Datacore application-level Key Performance Indicators (KPIs)
+TODO NO rather uses [[Monitoring Architecture]], of which Kernel AuditLog API is only one way of accessing the Logstash backbone..
+
 To gather application-level Key Performance Indicators about its operations, the Datacore uses the Kernel Audit log architecture. In practical terms, all Datacore components emit to the Kernel Audit Log endpoint logging information about their operation, comprising operation details and especially tags that tell how it relates to business concepts (to a given Resource, Model type, business domain, application, user account...). Such tags allow, using the Kernel Audit log architecture (Logstash etc.), to filter, assemble and analyze operation logs in indicators that are meaningful to scalability, for instance that show that a given business domain is enjoying dangerously increasing success and that actions should be taken to make its resources scale up (such as sharding its Model’s MongoDB collections. Those indicators are finally monitored through graph or dashboard visualization and alerts, to which operators should react accordingly.
 
 ### Datacore VM requirements
@@ -51,12 +53,18 @@ In a first phase, only on-demand VMs will be required.
 
 In a second phase, the full production environment of a full OASIS standard Container will be required, to be available at the start of February (so that the end March pilot deployment)
 
+TODO schema (Bruxelles February schema)
+TODO also one additional VM in different datacenter dedicated to backup per shard
+
 Datacore :
 - three MongoDB Config servers (each residing on a different discrete system)
 - at least 2 shards, each being replicated on at least 1 additional VM ; so at least 4 VMs. Each VM is as initially, save for : 4CPU, 8go RAM, 2x500go RAID-1, 1gb network (TODO to be discussed and updated). For reliability, in each shard, there should be at least one replica (if possible all) on a different discrete system. Note that if a shard has an even member count, an arbiter must be started on a (typically related, see below) application server.
 - Application servers : in front of each shard (to let it serve its data according to geographical repartition), a cluster of at least 2 VMs behind (DNS) load balancing (each also running its own mongos client process), at least one (if possible all) being on a different discrete system. Each VM is as initially, save for : 4CPU, 4go RAM, 1gb network (TODO to be discussed and updated). And in front of all clusters, routing (possibly itself clustered and fronted by DNS routing) that respects geographical distribution.
 
 Those requirements will be completed step by step as the project goes forward, especially on the side of additional deployment environments required beyond first deployment, and of further steps of scaling it up obviously.
+
+### Deployment industrialization
+TODO Puppet, production procedures, both also for [[Monitoring Architecture]]
 
 ### Others
 For other topics such as security, elasticity, service levels, see Christophe Blanchot's "OASIS Infrastructure - Work to do" document.
