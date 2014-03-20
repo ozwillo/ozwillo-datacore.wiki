@@ -47,16 +47,26 @@ TODO NO rather uses [[Monitoring Architecture]], of which Kernel AuditLog API is
 
 To gather application-level Key Performance Indicators about its operations, the Datacore uses the Kernel Audit log architecture. In practical terms, all Datacore components emit to the Kernel Audit Log endpoint logging information about their operation, comprising operation details and especially tags that tell how it relates to business concepts (to a given Resource, Model type, business domain, application, user account...). Such tags allow, using the Kernel Audit log architecture (Logstash etc.), to filter, assemble and analyze operation logs in indicators that are meaningful to scalability, for instance that show that a given business domain is enjoying dangerously increasing success and that actions should be taken to make its resources scale up (such as sharding its Model’s MongoDB collections. Those indicators are finally monitored through graph or dashboard visualization and alerts, to which operators should react accordingly.
 
-### Datacore VM requirements
-In a first phase, only on-demand VMs will be required.
+### Datacore deployment environments
+* integration
+* technical staging (including performance test)
+* demo
+* production
+
+### Datacore minimal VM requirements
+For non-production deployment environments, besides scalability and performance testing :
 - Datacore : one VM (for the Java REST API and mongodb) with 1 CPU, 4go RAM, 20go HD ext4, network, running Debian stable (wheezy) 64 bits, to be available on Friday 11th
 
-In a second phase, the full production environment of a full OASIS standard Container will be required, to be available at the start of February (so that the end March pilot deployment)
+For scalability and performance testing, the minimal production architecture (see below) will be reproduced in technical staging. It will however using minimal VM requirements to allow to push the platform to its limits more easily, and to experiment the impact of increasing existing VM specs on Datacore operational usage.
 
+### Datacore production VM requirements
+To be determined at the end of scalability and performance tests.
+
+### Datacore production architecture
 TODO schema (Bruxelles February schema)
 TODO also one additional VM in different datacenter dedicated to backup per shard
 
-Datacore :
+VM requirements :
 - three MongoDB Config servers (each residing on a different discrete system)
 - at least 2 shards, each being replicated on at least 1 additional VM ; so at least 4 VMs. Each VM is as initially, save for : 4CPU, 8go RAM, 2x500go RAID-1, 1gb network (TODO to be discussed and updated). For reliability, in each shard, there should be at least one replica (if possible all) on a different discrete system. Note that if a shard has an even member count, an arbiter must be started on a (typically related, see below) application server.
 - Application servers : in front of each shard (to let it serve its data according to geographical repartition), a cluster of at least 2 VMs behind (DNS) load balancing (each also running its own mongos client process), at least one (if possible all) being on a different discrete system. Each VM is as initially, save for : 4CPU, 4go RAM, 1gb network (TODO to be discussed and updated). And in front of all clusters, routing (possibly itself clustered and fronted by DNS routing) that respects geographical distribution.
