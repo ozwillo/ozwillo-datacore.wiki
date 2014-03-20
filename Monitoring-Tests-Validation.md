@@ -2,6 +2,13 @@
 
 In RiemannEventTest, we are sending three events to Riemann. Using the configuration below, it will give us a count of 2 for query *?name=Lyon* and 1 for *?name=Paris*.
 
+```
+#Launch
+bin/riemann etc/riemann.config
+#From source
+lein run
+```
+
 ##Logstash
 
 It's possible to check how Logstash reads mongo logs files by using [simple-mongo-cluster](https://github.com/vvision/simple-mongo-cluster) to easily deploy a mongo cluster. Then, you could use mongostat as following to check the status of the cluster.
@@ -10,6 +17,11 @@ mongostat --host localhost:24000 --discover --noheaders -n 2 30 > mongostat.log
 `
 
 Options *--noheaders* and *-n* aren't working with *--discover* in version 2.4.9. It's fixed in master.
+
+```
+#Launch
+sudo java -jar logstash-1.3.3-flatjar.jar agent -f logstash.conf
+```
 
 ##Configuration
 
