@@ -77,3 +77,7 @@ The other probes sends data to the AuditLog Endpoint like Resource/Entity reques
 Using tools assets at [[Performance Test]]
 By using realistic scenario.
 **TODO**: Define them with the help of service providers and users. Inspired by initial KPI to be gathered in June.
+
+##Deployment
+
+To deploy our full architecture easily, we will probably use Puppet.
