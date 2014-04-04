@@ -3,20 +3,46 @@ reference : Atol worskhop slides https://docs.google.com/presentation/d/1v3bFXRl
 
 
 ## How to get an access token manually
-(from tbroyer mail answer to agiraudon, TODO translate & clean)
+Go to [requestb.in](http://requestb.in/) -> Create a RequestBin and copy the bin url (ex : http://requestb.in/10w5acq1).
 
-Je pourrais créer des access tokens "à la main" pour les tests (et qui n'expirent jamais, par exemple), mais je pense que le mieux serait de les générer à l'aide du Service Provider que je vous avais créé. À savoir:
+Use the following url to get a code using the bin url :
+```
+https://oasis-demo.atolcd.com/a/auth?response_type=code&client_id=29ef97c0-bb33-4f96-be22-3fd480e05d5f&client_secret=29ef97c0-bb33-4f96-be22-3fd480e05d5f&scope=openid%20datacore%20profile%20email&redirect_uri=<yourRequestBinUrl>
+```
 
-    ouvrir https://oasis-demo.atolcd.com/a/auth?response_type=code&client_id=29ef97c0-bb33-4f96-be22-3fd480e05d5f&scope=openid%20datacore&redirect_uri=http://example.net dans un navigateur, s'authentifier et autoriser l'accès au besoin, et récupérer le "code=" dans l'URL vers laquelle OASIS redirige
-    Faire une requête vers /a/token pour échanger le code contre un token, e.g.
-    curl --include --basic --user 29ef97c0-bb33-4f96-be22-3fd480e05d5f:password \
-         --data-urlencode grant_type=authorization_code                         \
-         --data-urlencode redirect_uri=http://example.net                       \
-         --data-urlencode client_id=29ef97c0-bb33-4f96-be22-3fd480e05d5f        \
-         --data-urlencode code=${code}                                          \
-         https://oasis-demo.atolcd.com/a/token
+Now that we have a code, let's exchange it for a token
 
-Note: redirect_uri doit être strictement identique dans les 2 requêtes; et le code retourné par la première requête n'est valide que pendant 1 minute. L'access token est ensuite valide pendant 1 heure.
+```
+curl --include --basic --user <client_id>:<client_secret> \ 
+--data-urlencode grant_type=authorization_code \
+--data-urlencode redirect_uri=<yourRequestBinUrl> \
+--data-urlencode code=<yourCode> \
+https://oasis-demo.atolcd.com/a/token
+```
+As an example :
+```
+curl --include --basic --user 29ef97c0-bb33-4f96-be22-3fd480e05d5f:29ef97c0-bb33-4f96-be22-3fd480e05d5f \
+--data-urlencode grant_type=authorization_code \
+--data-urlencode redirect_uri=http://requestb.in/10w5acq1 \
+--data-urlencode code=eyJpZCI6Ijg4Yjg5ZTYxLTNmODMtNGU3My1hMmEwLWMyY2M4ZmM2MmI5Ni9VbjJpRTFzbEd1Rnc2TzZLRTdiRWNRIiwiaWF0IjoxMzk2NjI1NzYwNDQ3LCJleHAiOjEzOTY2MjU4MjA0NDd9 \
+https://oasis-demo.atolcd.com/a/token
+```
+
+If everything goes well, we should receive a valid token:
+```
+{
+  "access_token":"eyJpZCI6IjM0NGI4MmMzLTlmOTktNDllOS1iNzBmLWMwYWNhMzMwYThiNy8xcktyRi1FUmtXUEpOWDUzbW96YU9RIiwiaWF0IjoxMzk2NjI3MjU3MzgyLCJleHAiOjEzOTY2MzA4NTczODJ9",
+  "expires_in":3600,
+  "id_token":"eyJhbGciOiJSUzI1NiIsImtpZCI6Im9hc2lzLm9wZW5pZC1jb25uZWN0LnB1YmxpYy1rZXkiLCJ0eXAiOiJKV1MifQ.eyJhdWQiOiIyOWVmOTdjMC1iYjMzLTRmOTYtYmUyMi0zZmQ0ODBlMDVkNWYiLCJleHAiOjEzOTY2Mjc4NTcsImlhdCI6MTM5NjYyNzI1NywiaXNzIjoiaHR0cHM6Ly9vYXNpcy1kZW1vLmF0b2xjZC5jb20vIiwic3ViIjoiYmIyYzZmNzYtMzYyZi00NmFhLTk4MmMtMWZjNjBkNTRiOGVmIn0.cEBX7gVl44GmmbJIDUpOFsF9T-8ZYyoD2nfbL7mcpWm96wzRaAM9v5d9SS36MiOBpSzLT8Mnp3XfusM7AQLKNa1YVUNL3tZgNTLV1InzF5IqGFV3DSQTCzrdi62nXfVx11SWPqAjTP1eBodhRChSOWa0Sr31ggiRou-5AmdEacpQnP8UEicuaxk_-vmOZnQEZp977CBgqz252aqUMgGDUEZbXuxOQS7qOqMS32a09IyWI1oE58tFzP7qOHLlWBWFqk0Bp0X4GddX7lYrM7r4fQEpdQtv-raGvT5ApgrLJ0ZaT-ilxELWrdn8rpjkG7RK_UZMQ4cpOzKAziJsuFhG2A",
+  "scope":"datacore email openid profile",
+  "token_type":"Bearer"
+}
+```
+Note : 
+* *redirect_uri* should identical in both request.
+* The code from the first request is valid only during 1 minute.
+* The token is valid during 1 hour.
+
 
 Retour (repris de la présentation Auth sept workshop google doc) :
 
