@@ -1,6 +1,5 @@
 ## Introduction
-reference : Atol worskhop slides https://docs.google.com/presentation/d/1v3bFXRlW4xQ6nFv99eV9e6BhIx3i6T0sDBcqR9Pq3tw/edit#slide=id.ge7563015_121
-
+Reference : [Atol worskhop slides](https://docs.google.com/presentation/d/1v3bFXRlW4xQ6nFv99eV9e6BhIx3i6T0sDBcqR9Pq3tw/edit#slide=id.ge7563015_121)
 
 ## How to get an access token
 
@@ -8,6 +7,7 @@ Note :
 * *redirect_uri* should identical in both request.
 * The code from the first request is valid only during 1 minute.
 * The token is valid during 1 hour.
+* For now, *client_secret* has the value of *client_id*.
 
 ###Using a Request Bin
 Go to [requestb.in](http://requestb.in/) -> Create a RequestBin and copy the bin url (ex : http://requestb.in/10w5acq1).
@@ -134,9 +134,9 @@ https://oasis-demo.atolcd.com/a/token
 
 Required: Link to Code.
 
-### Extra
+### Extras
 
-Test your token :
+* Test your token : **/a/userinfo**
 ```
 curl --include -XPOST \
 --header "Authorization: Bearer eyJpZCI6ImM4YTEyYzA5LTJmZDQtNDFmZi1hYzU3LTcxYTA3MmExNTUzZS85OGJmQnFkVmo3ckJXa3BPNEhIZFBRIiwiaWF0IjoxMzk2OTQ1ODY5MTE5LCJleHAiOjEzOTY5NDk0NjkxMTl9" \
@@ -163,6 +163,26 @@ Strict-Transport-Security: max-age=2592000
 }
 ```
 
+* Information concerning token using data provider id : **/a/tokeninfo**
+```
+curl --include -XPOST \
+--basic --user <dataProviderID>:<dataProviderSecret> \
+--data-urlencode "token_type_hint=access_token" \
+--data-urlencode "token=eyJpZCI6IjYwODFiZTI4LTI3NGEtNDExYS04Y2MxLTlkNDdlY2E3Y2MyYi83Wk8xd2xzRG02ei1tTzR6SUlYN1NnIiwiaWF0IjoxMzk2OTQ3MTA3Nzk0LCJleHAiOjEzOTY5NTA3MDc3OTR9" \
+https://oasis-demo.atolcd.com/a/tokeninfo
+```
+Response to request :
+```
+{
+  "active":true,
+  "exp":1396950707,
+  "iat":1396947107,
+  "scope":"datacore",
+  "client_id":"29ef97c0-bb33-4f96-be22-3fd480e05d5f",
+  "sub":"bb2c6f76-362f-46aa-982c-1fc60d54b8ef",
+  "token_type":"Bearer"
+}
+```
 Response on /a/tokeninfo (Taken from Auth presentation september 2013 workshop, google doc) :
 ```
 {
