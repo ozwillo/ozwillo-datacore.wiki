@@ -6,9 +6,38 @@ A scenario consisting of a batch of request can be recorded by JMeter using a pr
 
 [BlazeMeter](http://blazemeter.com/) proposes JMeter in the cloud.
 
+####Recording requests
+
+* Proxy Settings in Spring.
+```
+ <http-conf:conduit name="*.http-conduit">
+  <http-conf:client ProxyServer="localhost"
+  ProxyServerPort="8282" ProxyServerType="HTTP" AllowChunking="false" />
+ </http-conf:conduit>
+```
+Sometimes useful too : (With Datacore located at localhost:8081)
+```
+<!-- http-conf:conduit name="http://localhost:8081/.*"-->
+```
+
+Also needed in *beans* :
+```
+xmlns:http-conf="http://cxf.apache.org/transports/http/configuration"
+xsi:schemaLocation="
+http://cxf.apache.org/transports/http/configuration
+http://cxf.apache.org/schemas/configuration/http-conf.xsd"
+```
+
+* Run tests.
+
+To be sure, run maven tests with parameters ```-DproxySet```, ```DproxyHost``` and ```DproxyPort``` like :
+```
+ mvn test -DproxySet=true -DproxyHost=localhost -DproxyPort=8282 -Dtest=DatacoreApiServerTest
+```
+
 ##Limiting Mongo ram using cgroups
 
-Install cgroups (on Ubuntu):
+Install cgroups (on Ubuntu) :
 ```
 aptitude install libcgroup1
 ```
