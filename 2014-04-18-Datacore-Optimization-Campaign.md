@@ -1,6 +1,9 @@
 On a single development server.
 
 ##Configuration
+* In *log4j.properties*
+Disable full logging in console: ```log4j.rootCategory=R```.
+
 * In */oasis-datacore-core/src/main/resources/oasis-datacore-core-context.xml*
 ```
 <mongo:options
