@@ -78,3 +78,13 @@ TODO Puppet, production procedures, both also for [[Monitoring Architecture]]
 
 ### Others
 For other topics such as security, elasticity, service levels, see Christophe Blanchot's "OASIS Infrastructure - Work to do" document.
+
+##Configs
+
+####Integration and test platform
+rq : router & lb TODO Q other partners & IPGuard, we'll test first using a single shard, at the end we'll try **temporarily** adding (*10) RAM TODO Q can it be done ?
+
+####September 2014 Prod Config
+same but 1 single shard : ...
+
+#### Prospective (ex. 2017) Full Scale Prod Config
