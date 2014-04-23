@@ -59,6 +59,48 @@ cgexec -g memory:<groupname> mongod
 
 It's now possible to watch how many ram is used by mongo using ```mongostat``` or ```top -b | grep mongod```.
 
+##Mongo Setup
+
+* Insert documents in a collection using Mongo Shell.
+```
+for(var i = 1; i <= 100000; i++) {
+  var uriTest = "http://data.oasis-eu.org/dc/type/sample.marka.company/" + i;
+  db.sample.marka.company.insert({
+    "_class" : "org.oasis.datacore.core.entity.model.DCEntity",
+    "_v" : NumberLong(0),
+    "_uri" : uriTest, 
+    "_mdln" : "sample.marka.company", 
+    "_t" : [  "sample.marka.company" ],
+    "_crAt" : ISODate("2014-04-10T10:13:59.452Z"),
+    "_chAt" : ISODate("2014-04-10T10:13:59.452Z"),
+    "_crBy" : "admin", 
+    "_chBy" : "admin", 
+    "_p" : { 
+      "field" : "http://data.oasis-eu.org/dc/type/sample.marka.field/4",
+      "id" : 3,
+      "address" : "6 boulevard Anatole France",
+      "website" : "exemple.com",
+      "name" : "Exemple",
+      "lastAnnualRevenue" : 100000, 
+      "incorporationYear" : 1999,
+      "city" : "http://data.oasis-eu.org/dc/type/sample.marka.city/1",
+      "country" : "http://data.oasis-eu.org/dc/type/sample.marka.country/1",
+      "employeeNb" : 10
+    },
+    "_ar" : [  "u_admin" ], 
+    "_o" : [  "u_admin" ]
+  });
+}
+```
+
+* Load documents from a collection in ram.
+```
+for(var i = 1; i < 500000; i++) {
+  var url = "http://data.oasis-eu.org/dc/type/sample.marka.company/" + i;
+  var res = db.sample.marka.company.findOne({_uri: url});
+}
+```
+
 ##Defining Tests
 According to Kirk Pepperdine in *[The Box](http://www.infoq.com/articles/the-box)*:
 > The list of things we need to know in order to create a good simulation includes, the number of users, what they are doing, how often they are doing it, and when they are doing it. We also need to consider scenarios such as; beginning and end of shift activities, seasonal trends, special events, the ever present 2 am backup activity.
