@@ -82,9 +82,84 @@ For other topics such as security, elasticity, service levels, see Christophe Bl
 ##Configs
 
 ####Integration and test platform
-rq : router & lb TODO Q other partners & IPGuard, we'll test first using a single shard, at the end we'll try **temporarily** adding (*10) RAM TODO Q can it be done ?
+What is available regarding router and load balancing? @Partners @IPGuard
+
+We will first test our architecture using a single shard.
+At the end, we'd like to add **temporarily** (*10) RAM and perform other tests.
+@IPGuard Is this possible?
+
+* Number of Shards : 2
+* Number of Mongo : 6
+* Number of Java : 1
+
+* Mongo : 
+  * RAM : 4G
+  * CPU : 1
+  * HDD : 50G
+  * Ext4
+  * Linux 64 bits
+
+* Config Server:
+  For now, shared a server with another mongo. 
+
+* Query Router (mongos) :
+  On the same server as java.
+
+* Java :
+  * RAM : 4G
+  * CPU : 2
+  * HDD : 30G
 
 ####September 2014 Prod Config
-same but 1 single shard : ...
+Same configuration as above but with a single shard.
+
+* Number of Shards : 1
+* Number of Mongo : 3
+* Number of Java : 1
+
+* Mongo : 
+  * RAM : 4G
+  * CPU : 1
+  * HDD : 50G
+  * Ext4
+  * Linux 64 bits
+
+* Config Server:
+  For now, shared a server with another mongo. 
+
+* Query Router (mongos) :
+  On the same server as java.
+
+* Java :
+  * RAM : 4G
+  * CPU : 2
+  * HDD : 30G
 
 #### Prospective (ex. 2017) Full Scale Prod Config
+* Number of Shards : 55
+* Number of Mongo : 166
+* Number of Java : 110
+
+* Mongo : 
+  * RAM : 50G
+  * CPU : 4
+  * HDD : 500G
+  * RAID-10
+  * Ext4
+  * Linux 64 bits
+  * Network: 1GB
+
+* Config Server:
+  * RAM : G
+  * CPU :
+  * Ext4
+  * Linux 64 bits
+  * Network: 1GB
+
+* Query Router (mongos) :
+  On the same server as the java.
+
+* Java :
+  * RAM : 6G
+  * CPU : 8
+  * Network: 1GB
