@@ -89,15 +89,16 @@ At the end, we'd like to add **temporarily** (*10) RAM and perform other tests.
 @IPGuard Is this possible?
 
 * Number of Shards : 2
-* Number of Mongo : 6
-* Number of Java : 1
+* Number of Mongo : 6 (Lyon : 3, Genève : 3)
+* Number of Java : 4 (Lyon : 2, Genève : 2)
+* Number of Monitoring: 1 (Lyon)
+* Number of Test Client : 1 (Lyon)
+All Linux Debian stable, 64 bits
 
 * Mongo : 
   * RAM : 4G
   * CPU : 1
-  * HDD : 50G
-  * Ext4
-  * Linux 64 bits
+  * HDD : 50G (Ext4)
 
 * Config Server:
   For now, shared a server with another mongo. 
@@ -109,18 +110,32 @@ At the end, we'd like to add **temporarily** (*10) RAM and perform other tests.
   * RAM : 4G
   * CPU : 2
   * HDD : 30G
+
+* Monitoring :
+  * CPU : 2
+  * RAM : 4G
+  * HDD : 20-30G
+
+* Test Client :
+  - CPU : 2
+  - RAM : 4G
+  - HDD : 20G
 
 ####September 2014 Prod Config
 Same configuration as above but with a single shard.
+In production, use HDD with High Availability (HA) for mongo.
+Not required for java.
 
 * Number of Shards : 1
-* Number of Mongo : 3
-* Number of Java : 1
+* Number of Mongo : 3 (Lyon : 2, Genève : 1)
+* Number of Java : 2 (Lyon : 1, Genève : 1)
+* Number of Monitoring: 1 (Lyon)
+All Linux Debian stable, 64 bits
 
 * Mongo : 
   * RAM : 4G
   * CPU : 1
-  * HDD : 50G
+  * HDD : 50G (HA)
   * Ext4
   * Linux 64 bits
 
@@ -134,16 +149,22 @@ Same configuration as above but with a single shard.
   * RAM : 4G
   * CPU : 2
   * HDD : 30G
+
+* Monitoring :
+  * CPU : 2
+  * RAM : 4G
+  * HDD : 20-30G
 
 #### Prospective (ex. 2017) Full Scale Prod Config
 * Number of Shards : 55
 * Number of Mongo : 166
 * Number of Java : 110
+All Linux Debian stable, 64 bits
 
 * Mongo : 
   * RAM : 50G
   * CPU : 4
-  * HDD : 500G
+  * HDD : 500G (HA)
   * RAID-10
   * Ext4
   * Linux 64 bits
@@ -163,3 +184,8 @@ Same configuration as above but with a single shard.
   * RAM : 6G
   * CPU : 8
   * Network: 1GB
+
+* Monitoring :
+  * CPU : 2
+  * RAM : 4G
+  * HDD : 20-30G
