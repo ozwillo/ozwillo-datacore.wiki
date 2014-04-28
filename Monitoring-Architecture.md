@@ -28,6 +28,10 @@ Other possibility, each Logstash directly send data to Atol's Elasticsearch.
 
 A [Redis](http://redis.io/) might be needed before the logstash indexer, so that shippers do not send logs directly to the indexer. It acts as a broker.
 
+##Collectd
+
+>Collectd est un démon qui collecte à intervalles réguliers des statistiques sur les performances d’un système et qui offre les mécanismes pour stocker les valeurs récupérées de plusieurs façons, comme par exemple des fichiers RRD. 
+
 ##Mongo Tools
 
 ####mongostat
