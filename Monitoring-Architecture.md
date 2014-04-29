@@ -104,6 +104,18 @@ extract business-level data (*) :
 - and send it outside in async (without waiting for ack) manner : to local riemann, using its already async client, where info can be locally aggregated (which implies send to be async i.e. done from another thread ex. scheduler, as done in SAM by EventCollector), before sending it to collectd
 - make configurable and disablable how much is extracted (?), how much is sent (filters, request/response contents or not), OPT what (log message template) ; LATER make it dynamically updatable. **PRINCIPLE** : don't log more (finer) information that is displayed (ex. 1 pixel in cube **averages** time series) (but miss none in the computing of averages) BUT allow to refine it if needed, ALWAYS log and display **worse** cases information (ex. t>5s)
 
+What we extract from CXF interceptor :
+* Headers (request + response)
+* Uri
+* Query
+* Response code
+* Operation name
+* User ID
+* is guest
+* is admin
+
+ 
+
 (*) see how Talend SAM extension of CXF does it (with in & out messages correlated by message id rather than being in the same thread), possibly use it but then send to riemann rather than SAM REST server :
 https://github.com/easysoa/EasySOA/wiki/Talend-service-activity-monitoring
 
@@ -114,3 +126,10 @@ global aggregation, display & alert :
 - displayed in cube(ism) time series
 - alerts : TODO (cabot BUT on cube data rather than graphite's ? or alts ex. serverdensity, pingdom which pings, pagerduty, nagios which checks services using plugins and triggers alerts ?)
 - **WARNING** monitoring system as to be redundant and monitored as well !!
+
+## Monitoring categories
+
+We can divide what we'd like to monitor in 3 categories.
+* Log and text based information
+* Metrics and numeric values
+* Supervision 
