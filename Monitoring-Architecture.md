@@ -107,7 +107,8 @@ extract business-level data (*) :
 What we extract from CXF interceptor :
 * Headers (request + response)
 * Uri
-* Query
+* Query, parsed & unparsed
+* in (write) & out Resource(s) and / or Entity(ies)
 * Response code
 * Operation name
 * User ID
@@ -131,5 +132,5 @@ global aggregation, display & alert :
 
 We can divide what we'd like to monitor in 3 categories.
 * Log and text based information
-* Metrics and numeric values
-* Supervision 
+* Metrics and numeric values : averages, worse cases
+* Supervision (alerting)
