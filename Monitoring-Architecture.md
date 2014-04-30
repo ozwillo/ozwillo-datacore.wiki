@@ -9,7 +9,13 @@ It should be possible to calculate the number of time each query has been reques
 
 It would also be possible to measure an average CPU load (or other relevant metrics) - for each component of a datacore instance?.
 
-As said [here](https://groups.google.com/forum/#!msg/riemann-users/O__GiHQ2PAA/CaefnZZ9h2oJ), Riemann needs to be restarted to apply a new configuration.
+~~As said [here](https://groups.google.com/forum/#!msg/riemann-users/O__GiHQ2PAA/CaefnZZ9h2oJ), Riemann needs to be restarted to apply a new configuration.~~
+
+Riemann will reload its config on SIGHUP.
+It's also possible to ```sudo service riemann reload``` or even ```kill -HUP <RiemannPID>```.
+
+It should also be possible to ```lein repl :connect localhost:5557``` and then ```(riemann.bin/reload!) ```.
+Explanation in the [doc](http://riemann.io/howto.html#changing-the-config).
 
 ##Logstash
 
