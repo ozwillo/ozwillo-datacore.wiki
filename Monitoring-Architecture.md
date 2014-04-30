@@ -9,6 +9,8 @@ It should be possible to calculate the number of time each query has been reques
 
 It would also be possible to measure an average CPU load (or other relevant metrics) - for each component of a datacore instance?.
 
+As said [here](https://groups.google.com/forum/#!msg/riemann-users/O__GiHQ2PAA/CaefnZZ9h2oJ), Riemann needs to be restarted to apply a new configuration.
+
 ##Logstash
 
 We will have two different type of [Logstash](http://logstash.net/): shipper and indexer.
