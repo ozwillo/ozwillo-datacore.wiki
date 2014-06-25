@@ -8,9 +8,9 @@ Requests could be made with a default language enabled based on user preferences
 
 ## I18N Structure
 
-i18nFieldName: [ {l: "language", v: "value"}, {l: "otherLanguage", v: "otherValue"} ]
+i18nFieldName: ```[ {l: "language", v: "value"}, {l: "otherLanguage", v: "otherValue"} ]```
 
-An index is applied on i18nfieldName.v.
+An index is applied on i18nfieldName.v.  
 Other possible compound index: {i18nfieldName.l, i18nfieldName.v}.
 
 ## Requests
@@ -21,7 +21,9 @@ db.sample.city.city.find({"_p.i18Name.v": "Moscow"});
 db.sample.city.city.find({"_p.i18Name.l": "ru"});
 ```
 * Http:
+```
 http://localhost:8080/dc/type/sample.city.city?start=0&limit=10&i18Name.v=Moscow
+```
 
 ## Datacore Output
 Today, an i18n field looks like:
