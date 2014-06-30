@@ -2,6 +2,8 @@
 
 The i18n field should give the ability to look for data using a string in a given language. Example: looking for Turin or Torino should display the same results.
 
+We should be able not to use it.
+
 Could be possible to look for data in a particular language.
 
 Requests could be made with a default language enabled based on user preferences/locality/... .
