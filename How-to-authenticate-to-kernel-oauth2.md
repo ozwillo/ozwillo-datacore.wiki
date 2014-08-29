@@ -35,7 +35,7 @@ Get a token only with curl and the command line in tree steps.
 
 * **Login**
 ```
-curl --include --cookie-jar cookie.txt \
+curl -k --include --cookie-jar cookie.txt \
 --referer 'https://oasis-demo.atolcd.com/a/login' \
 --data-urlencode "u=alice@example.com" \
 --data-urlencode "pwd=alice" \
@@ -43,6 +43,7 @@ curl --include --cookie-jar cookie.txt \
 --data-urlencode "continue=https://oasis-demo.atolcd.com/" \
 https://oasis-demo.atolcd.com/a/login
 ```
+NB. -k turns off curl's verification of the client certificate which is rarely signed by a CA
 
 * **The Code**
 ```
