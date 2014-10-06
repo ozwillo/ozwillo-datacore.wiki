@@ -101,18 +101,19 @@ The token to use is *access_token*.
 
 Login :
 ```
-curl --include --cookie-jar cookie.txt \
+curl --include -k --cookie-jar cookie.txt \
+-H 'Accept-Encoding: gzip, deflate' \
 --referer 'https://oasis-demo.atolcd.com/a/login' \
 --data-urlencode "u=<login>" \
 --data-urlencode "pwd=<password>" \
 --data-urlencode "_utf8=☃" \
 --data-urlencode "continue=https://oasis-demo.atolcd.com/" \
 https://oasis-demo.atolcd.com/a/login
+# --include to show result body, --cookie-jar to store cookie, -k to avoid invalid cert problems, Accept-Encoding header since Sept. 2014
 ```
 Code :
 ```
-curl -XPOST --include \
---cookie cookie.txt \
+curl -XPOST --include -k --cookie cookie.txt \
 --data-urlencode "response_type=code" \
 --data-urlencode "client_id=<client_id>" \
 --data-urlencode "client_secret=<client_secret>" \
@@ -189,7 +190,7 @@ Response on /a/tokeninfo (Taken from Auth presentation september 2013 workshop, 
 {
   "active": true, // is valid
   "sub": "113945685385052458154", // user id
-  "sub_groups" : ..., // (organization and user ?) groups NOT YET
+  "sub_groups" : [...], // (organization and user ?) groups NOT YET
   "aud": "s6BhdRkqt3",
   "iat": 1370271794, // creation date, convert it on http://www.unixtime.fr
   "exp": 1370275694, // expires, convert it on http://www.unixtime.fr
