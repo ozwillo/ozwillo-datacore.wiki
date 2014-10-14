@@ -3,6 +3,7 @@ An Open Linked Data Cloud, what's that ? a picture is better than one thousand w
 
 => Welcome to the Datacore Playground !
 https://data.ozwillo-dev.eu/dc-ui/index.html
+
 It's the visible part of the iceberg, and the one that can be used and tested by application providers - you !
 historically, built on swagger (scroll down), but we've moved toward something more specific and easier to use, which starts by describing what it does (scroll up)
 => data resources, and data models that describe them, because if you don't know what's in it, you can't query it !
