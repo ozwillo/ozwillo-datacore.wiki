@@ -1,0 +1,63 @@
+## Datacore Playground
+An Open Linked Data Cloud, what's that ? a picture is better than one thousand words !
+
+=> Welcome to the Datacore Playground !
+https://data.ozwillo-dev.eu/dc-ui/index.html
+It's the visible part of the iceberg, and the one that can be used and tested by application providers - you !
+historically, built on swagger (scroll down), but we've moved toward something more specific and easier to use, which starts by describing what it does (scroll up)
+=> data resources, and data models that describe them, because if you don't know what's in it, you can't query it !
+
+So what's a data Resource ?
+
+for instance a city :
+pli:city : it's got type(s), a name, (an italian id ISTAT), it's in a country (Italia) i.e. linked to it and by clicking on the link you can go to it => click on it, this is a country, it's got a name
+
+let's see another exemple, companies :
+co:company : another kind of resource, it's got a city, an italian kind of activity (ATECO), and by clicking on ":" you can get all companies that have the same kind of activity ex. hairdresser => click on it, here there is only one hairdresser
+
+Models :
+are themselves persisted as Resources (metamodel), so you can have a look at them in the exact same way => click dcmo:model_0
+you're in a Resource (click pli:city_0) and you wonder which fields are available on a kind of data ? you only have to click on its type (click type) and here are all fields and their Data Type
+
+Mixins :
+are also persisted the same way. Mixins are reusable parts of types that you can build models with and also are technical or business features.
+you're looking for all Resources that can be put on a map ? query models for those that have the pl:place_0 mixin (which contain the pl:shape field which is WKS localization information)
+
+i18n : list of translation objects, can be skipped (lookup on value and not language) => click
+RDF : "standard" => click
+auth : same as Portal
+
+## Datacore Import UI
+To add your data, you have to define models (or map to them)
+=> you can do both using Import UI !
+https://data.ozwillo-dev.eu/dc-ui/import/index.html
+
+It all starts with a flat export of all your Data, containing your leaf, core business data (ex. Elector), but also classfying, colder data (ex. Electoral List). Think of it as a view on ALL of your data.
+=> have a look at OpenElec sample data https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/oasis-donnees-metiers-openelec.csv
+Don't start without data, models need data, else your models will be empty shells that will fold like a card castle.
+Don't import each one of your database tables, it negates Datacore flexibility in defining models and is overall much harder (to link them, to evolve them towards a better structure)
+
+Then, define the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
+=> have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
+Copy and transpose the column title line of your data to the Internal field name column, then for each one fill columns : Field name, Mixin (where it resides / can be grouped in), Data type (ex. String)
+
+Then import both model and data
+=> click on "import" (by default, imports OpenElec)
+
+At the bottom, there is a Datacore playground where imported resources can be browsed.
+=> click on "go" for GET /dc/type/elec:Elector_0 : here are all Electors ; then find one whose "Elector:street" is "...30" and click on ":" : here are all people living in the same street ; have a look at their name : they belong to the same family, actually in the same house !
+
+Above, it displays : parsed CSV, built Resources or their parsing errors (missingIdFields...) or warnings if any, POSTed Resources or their Datacore errors. This is displayed for Data Resources, or if models are broken for Model Resources.
+
+(TO BE ENRICHED) More about CSV model definition :
+- ID (of Resources within their Model) : built out of fields (indexInId column) ; LATER generated, or custom in Javascript
+- linking : specify linked Resource type (Data type column), then if autolinking between Resources parsed within each row is not enough, specify linked Resource ID fields using dotted path ex. elec_Elector:birthCity.INSEECode=FR
+CSV model (internal field name ; mixin, field, type dont liens ; default, indexInId), browse models, CSV errors, go to data & click on 
+- default value, ex. for id field when none to ease import
+- multiple, for list values
+- Is Mixin
+- Has Mixins
+
+(TO BE ENRICHED) More...
+- error types : missingIdFields, cantFindAncestorAmongParsedResources, ancestorHasNotAncestorMixin, ancestorHasNotDefinedAncestors, modelWasThoughtToBeMixinAndMustBeReparsed, missingSubFields, missingReferencedMixins, unknownReferencedMixin
+- warning types : noColumnForFieldInternalName, noConfForId
