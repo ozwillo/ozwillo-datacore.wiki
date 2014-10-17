@@ -17,7 +17,7 @@ pli:city : it's got type(s), a name, (an italian id ISTAT), it's in a country (I
 
 let's see another exemple, companies :
 
-co:company : another kind of resource, it's got a city, an italian kind of activity (ATECO), and by clicking on ":" you can get all companies that have the same kind of activity ex. hairdresser => click on it, here there is only one hairdresser
+co:company_0 : another kind of resource, it's got a city, an italian kind of activity (ATECO), and by clicking on ":" you can get all companies that have the same kind of activity ex. hairdresser => click on it, here there is only one hairdresser
 
 ### Models :
 are themselves persisted as Resources (metamodel), so you can have a look at them in the exact same way => click dcmo:model_0
@@ -63,7 +63,7 @@ Copy and transpose the column title line of your data to the Internal field name
 
 At the bottom, there is a Datacore playground where imported resources can be browsed.
 
-=> click on "go" for GET /dc/type/elec:Elector_0 : here are all Electors ; then find one whose "Elector:street" is "...30" and click on ":" : here are all people living in the same street ; have a look at their name : they belong to the same family, actually in the same house !
+=> click on "go" for GET /dc/type/elec:Elector_0 : here are all Electors ; then find one whose "elec_Elector:street" is "...30" and click on ":" : here are all people living in the same street ; have a look at their name : they belong to the same family, actually in the same house !
 
 Above, it displays : parsed CSV, built Resources or their parsing errors (missingIdFields...) or warnings if any, POSTed Resources or their Datacore errors. This is displayed for Data Resources, or if models are broken for Model Resources.
 
