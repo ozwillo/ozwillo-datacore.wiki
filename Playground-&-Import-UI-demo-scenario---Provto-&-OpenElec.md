@@ -73,9 +73,10 @@ Above, it displays : parsed CSV, built Resources or their parsing errors (missin
 - linking : specify linked Resource type (Data type column), then if autolinking between Resources parsed within each row is not enough, specify linked Resource ID fields using dotted path ex. elec_Elector:birthCity.INSEECode=FR
 CSV model (internal field name ; mixin, field, type dont liens ; default, indexInId), browse models, CSV errors, go to data & click on 
 - default value, ex. for id field when none to ease import
-- multiple, for list values
+- merge across lines : when the same Resource (same URI ID) is parsed in several different lines, its values are the first non-empty, non-default values, else default if any (see above), else empty (i.e. not sent to Datacore), save for "multiple" fields (see below).
+- multiple, for list values : when the same Resource (same URI ID) is parsed in several different lines, the value of a "multiple" field is the list of its values across all lines
 - Is Mixin
-- Has Mixins
+- Has Mixins : comma-separated values
 
 (TO BE ENRICHED) More...
 - error types : missingIdFields, cantFindAncestorAmongParsedResources, ancestorHasNotAncestorMixin, ancestorHasNotDefinedAncestors, modelWasThoughtToBeMixinAndMustBeReparsed, missingSubFields, missingReferencedMixins, unknownReferencedMixin
