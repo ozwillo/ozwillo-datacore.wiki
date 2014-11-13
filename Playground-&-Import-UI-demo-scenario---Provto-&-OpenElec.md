@@ -86,5 +86,6 @@ CSV model (internal field name ; mixin, field, type dont liens ; default, indexI
 - Description : put useful info : samples values, what, how, explanation of configuration (ex. how indexInId and default are used to build ids), how it is planned to evolve...
 
 (TO BE ENRICHED) Upcoming :
-- i18n : for now keep them as string fields. LATER ex. a "o:name" i18n-typed field with "o:name.fr" internal field name imports its French value.
+- i18n : for now keep them as string fields. LATER ex. a "o:name" i18n-typed field with "o:name.fr" internal field name imports its French value. EVEN LATER auto choice of default language according to context (from user & request to import conf to Resource to model) may be developed in the server and / or import tool.
+- autolinking using 
 - scripted ids : for now ids must be built by client apps, and import only supports building ids out of fields (using indexInId). LATER ids may become scripted in JavaScript, in (user-forked) import tool, and / or in server-side script engine executing model.idJsScript, and provide useful functions (hash(), random()...)
