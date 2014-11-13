@@ -71,12 +71,12 @@ Above, it displays : parsed CSV, built Resources or their parsing errors (missin
 (TO BE ENRICHED) More about CSV model definition :
 - ID (of Resources within their Model) : built out of fields (indexInId column) ; LATER generated, or custom in Javascript
 - linking : specify linked Resource type (Data type column), then if autolinking between Resources parsed within each row is not enough, specify linked Resource ID fields using dotted path ex. elec_Elector:birthCity.INSEECode=FR
-CSV model (internal field name ; mixin, field, type dont liens ; default, indexInId), browse models, CSV errors, go to data & click on 
 - default value, ex. for id field when none to ease import
 - merge across lines : when the same Resource (same URI ID) is parsed in several different lines, its values are the first non-empty, non-default values, else default if any (see above), else empty (i.e. not sent to Datacore), save for "multiple" fields (see below).
 - multiple, for list values : when the same Resource (same URI ID) is parsed in several different lines, the value of a "multiple" field is the list of its values across all lines
 - Is Mixin
 - Has Mixins : comma-separated values
+- ancestors : having the o:Ancestor_0 mixin (to be defined with list (multiple) field o:ancestors of type o:Ancestor_0) triggers this field to be filled by the list of ancestors i.e. linked Resources used to build its id (Resource-typed fields having a valid indexInId) and their own ancestors
 
 (TO BE ENRICHED) More...
 - error types : missingIdFields, cantFindAncestorAmongParsedResources, ancestorHasNotAncestorMixin, ancestorHasNotDefinedAncestors, modelWasThoughtToBeMixinAndMustBeReparsed, missingSubFields, missingReferencedMixins, unknownReferencedMixin
@@ -87,5 +87,6 @@ CSV model (internal field name ; mixin, field, type dont liens ; default, indexI
 
 (TO BE ENRICHED) Upcoming :
 - i18n : for now keep them as string fields. LATER ex. a "o:name" i18n-typed field with "o:name.fr" internal field name imports its French value. EVEN LATER auto choice of default language according to context (from user & request to import conf to Resource to model) may be developed in the server and / or import tool.
-- autolinking using 
+- id defined using fields of linked resources, and not only linked resource full ids (besides local fields)
+- ancestors defined independently from id (indexInId)
 - scripted ids : for now ids must be built by client apps, and import only supports building ids out of fields (using indexInId). LATER ids may become scripted in JavaScript, in (user-forked) import tool, and / or in server-side script engine executing model.idJsScript, and provide useful functions (hash(), random()...)
