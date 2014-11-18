@@ -56,7 +56,7 @@ Then, define the trivial models for it, by grouping fields about the same stuff 
 
 => have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
 
-Copy and transpose the column title line of your data to the Internal field name column, then for each one fill columns : Field name, Mixin (where it resides / can be grouped in), Data type (ex. String)
+Copy and transpose the column title line of your data to the "Internal field name" column, then for each one fill columns : "Field name", "Mixin" (where it resides / can be grouped in), "Data type" (ex. String)
 
 ### Then import both model and data
 => click on "import" (by default, imports OpenElec)
@@ -71,6 +71,7 @@ Above, it displays : parsed CSV, built Resources or their parsing errors (missin
 (TO BE ENRICHED) More about CSV model definition :
 - ID (of Resources within their Model) : built out of fields (indexInId column) ; LATER generated, or custom in Javascript
 - linking : specify linked Resource type (Data type column), then if autolinking between Resources parsed within each row is not enough, specify linked Resource ID fields using dotted path ex. elec_Elector:birthCity.INSEECode=FR
+- Internal field name : if not provided will use Field name. Resource-typed fields don't need Internal field name because their value is filled by linking (auto, id-based...). As an exception, (Datacore or external Web) Resource URLs are accepted as value.
 - default value, ex. for id field when none to ease import
 - merge across lines : when the same Resource (same URI ID) is parsed in several different lines, its values are the first non-empty, non-default values, else default if any (see above), else empty (i.e. not sent to Datacore), save for "multiple" fields (see below).
 - multiple, for list values : when the same Resource (same URI ID) is parsed in several different lines, the value of a "multiple" field is the list of its values across all lines
