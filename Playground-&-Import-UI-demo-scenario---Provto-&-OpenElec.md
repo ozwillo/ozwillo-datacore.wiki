@@ -50,6 +50,9 @@ It all starts with a flat export of all your Data, containing your leaf, core bu
 
 - Don't start without data, models need data, else your models will be empty shells that will fold like a card castle.
 - Don't import each one of your database tables, it negates Datacore flexibility in defining models and is overall much harder (to link them, to evolve them towards a better structure)
+- In a first time (to design the right model), you only need a meaningful extract of your data, not your whole data. 50 or even 5 lines may be enough if they're meaningful enough.
+- There are a lot of ways to get CSV out of SQL : using a web or desktop database management tool, using ETL such as [Talend](http://www.talend.com), using online tools such as http://codebeautify.org/sql-to-csv-converter . Open Office allows to convert SQL to CSV by connecting to some databases, see http://grasswiki.osgeo.org/wiki/Openoffice.org_with_SQL_Databases , and same for Excel, see http://jmerrell.com/2011/06/30/connect-excel-external-data-source/ .
+- CSV separator is ',' (comma) and not ';' (semicolon). Beware, Excel produces ';', so rather use OpenOffice Calc or a Google Doc sheet.
 
 ### define models around it
 Then, define the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
@@ -87,7 +90,7 @@ Above, it displays : parsed CSV, built Resources or their parsing errors (missin
 - A MODEL WITH NO DATA IS A BROKEN MODEL. Start from the data, not the model : get some real data first, then design a trivial model for it (put column names in "Internal field name" column, autolinking), then link it besides autolinking (id building, id-based linking), then refine it (rename and mutualize stuff in mixins, complex fields ex. list & i18n), finally integrate it with existing models & data.
 - A BROKEN MODEL IS USELESS. Always check that your import model still works : when you start working, when you stop working, when you make a change. It's very easy to do. "Works" doesn't mean without Resource errors, but without model errors and with at least some Resources being created.
 - Description : put useful info : samples values, what, how, explanation of configuration (ex. how indexInId and default are used to build ids), how it is planned to evolve...
-- if some existing model & data are missing in the Datacore, that shouldn't stop you from 
+- if some existing model & their data are missing in the Datacore, that shouldn't stop you from designing your own version of it, it should even be trivial since you already have their data among your own. Later it won't be any harder to unify and synchronize both. So if city & country model is not ready yet, just look at OpenElec import model : it defines its own city & country model.
 
 (TO BE ENRICHED) Upcoming :
 - i18n : for now keep them as string fields. LATER ex. a "o:name" i18n-typed field with "o:name.fr" internal field name imports its French value. EVEN LATER auto choice of default language according to context (from user & request to import conf to Resource to model) may be developed in the server and / or import tool.
