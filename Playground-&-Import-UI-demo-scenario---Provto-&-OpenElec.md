@@ -70,6 +70,18 @@ At the bottom, there is a Datacore playground where imported resources can be br
 
 Above, it displays : parsed CSV, built Resources or their parsing errors (missingIdFields...) or warnings if any, POSTed Resources or their Datacore errors. This is displayed for Data Resources, or if models are broken for Model Resources.
 
+### Define Resource IDs building
+To be created, a Resource needs a well unique URI, that is http://data.oasis-eu.org/dc/TYPE/ID , where TYPE is its concrete model type. So you need to define in model import configuration how IDs are built for each Resource type.
+
+Fill the indexInId column (see below) to build IDs (ex. FR/75/Paris) out of other fields (ex. values FR, 75, Paris).
+- Using Resource-typed fields (ex. geo:City_0 model's geo_City:country link of type geo_Country_0) for this purpose means using the linked Resource's own ID (ex. FR). 
+- If some values are missing, you can put them in the defaultValue column to temporarily make it work.
+
+NB. for now that's the only way to build IDs, besides hacking the import javascript.
+
+### Refine models iteratively
+Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), refine prefixes, try over more data...
+
 ### details
 (TO BE ENRICHED) More about CSV model definition :
 - ID (of Resources within their Model) : built out of fields (indexInId column) ; LATER generated, or custom in Javascript
