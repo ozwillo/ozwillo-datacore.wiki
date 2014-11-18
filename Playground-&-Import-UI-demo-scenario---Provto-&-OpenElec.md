@@ -85,7 +85,7 @@ Above, it displays : parsed CSV, built Resources or their parsing errors (missin
 
 (TO BE ENRICHED) Good practices :
 - A MODEL WITH NO DATA IS A BROKEN MODEL. Start from the data, not the model : get some real data first, then design a trivial model for it (put column names in "Internal field name" column, autolinking), then link it besides autolinking (id building, id-based linking), then refine it (rename and mutualize stuff in mixins, complex fields ex. list & i18n), finally integrate it with existing models & data.
-- A BROKEN MODEL IS USELESS. Always check that your import model still works : when you start working, when you stop working, when you make a change. It's very easy to do.
+- A BROKEN MODEL IS USELESS. Always check that your import model still works : when you start working, when you stop working, when you make a change. It's very easy to do. "Works" doesn't mean without Resource errors, but without model errors and with at least some Resources being created.
 - Description : put useful info : samples values, what, how, explanation of configuration (ex. how indexInId and default are used to build ids), how it is planned to evolve...
 
 (TO BE ENRICHED) Upcoming :
