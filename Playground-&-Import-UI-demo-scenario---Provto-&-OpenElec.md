@@ -61,7 +61,7 @@ Then, define the trivial models for it, by grouping fields about the same stuff 
 
 => have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
 
-Copy and transpose the column title line of your data to the "Internal field name" column, then for each one fill columns : "Field name", "Mixin" (where it resides / can be grouped in), "Data type" (ex. String)
+Copy and transpose the column title line of your data to the "Internal field name" column, then for each one fill columns : "Field name", "Mixin" (where it resides / can be grouped in), "Data type" (ex. String).
 
 ### Then import both model and data
 => click on "import" (by default, imports OpenElec)
@@ -89,31 +89,36 @@ In each line, Datacore autolinks Resources together(fills their Resource-typed f
 Otherwise (ex. geo_City:parent being of type o:Ancestor_0 which is shared by geo:Department_0, geo:Region_0, geo:Country_0 types), you must specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode) in additional Field name columns.
 
 ### Refine models iteratively
-Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), refine prefixes, try over more data...
+Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), define or refine prefixes for each Field name (ex. geo_City:name or geoi:name) and Mixin (ex. geo:City or geoi:City), try to import more data...
 
-### More details
-(TO BE ENRICHED) More about CSV model definition :
+
+## More details
+
+### (TO BE ENRICHED) More about CSV model definition :
 - ID (of Resources within their Model) : built out of fields (indexInId column) ; LATER generated, or custom in Javascript
 - linking : specify linked Resource type (Data type column), then if autolinking between Resources parsed within each row is not enough, specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode) in additional Field name columns
 - Internal field name : if not provided will use Field name. Resource-typed fields don't need Internal field name because their value is filled by linking (auto, id-based...). As an exception, (Datacore or external Web) Resource URLs are accepted as value.
 - default value, ex. for id field when none to ease import
 - merge across lines : when the same Resource (same URI ID) is parsed in several different lines, its values are the first non-empty, non-default values, else default if any (see above), else empty (i.e. not sent to Datacore), save for "multiple" fields (see below).
 - multiple, for list values : when the same Resource (same URI ID) is parsed in several different lines, the value of a "multiple" field is the list of its values across all lines
-- Is Mixin
-- Has Mixins : comma-separated values
+- Mixin : ex. geo:City_0 or geoi:City_0. If not prefixed, a default domain prefix is used instead. If not suffixed by major version number, '_0' is added instead.
+- Field name : ex. geo_City:name or geoi:name. If not prefixed, a model field prefix is generated using a default domain prefix and used instead.
+- Data type : string, date, list, boolean, int, float, long, double, or any model type (ex. geo:City_0 or geoi:City_0)
+- Is Mixin : i.e. can't be instanciated on its own
+- Has Mixins : comma-separated values, values being mixin or model type (defined in Mixin column in another line)
 - ancestors : having the o:Ancestor_0 mixin (to be defined with list (multiple) field o:ancestors of type o:Ancestor_0) triggers this field to be filled by the list of ancestors i.e. linked Resources used to build its id (Resource-typed fields having a valid indexInId) and their own ancestors
 
-(TO BE ENRICHED) More...
+### (TO BE ENRICHED) More...
 - error types : missingIdFields, cantFindAncestorAmongParsedResources, ancestorHasNotAncestorMixin, ancestorHasNotDefinedAncestors, modelWasThoughtToBeMixinAndMustBeReparsed, missingSubFields, missingReferencedMixins, unknownReferencedMixin
 - warning types : noColumnForFieldInternalName, noConfForId
 
-(TO BE ENRICHED) Good practices :
+### (TO BE ENRICHED) Good practices :
 - A MODEL WITH NO DATA IS A BROKEN MODEL. Start from the data, not the model : get some real data first, then design a trivial model for it (put column names in "Internal field name" column, autolinking), then link it besides autolinking (id building, id-based linking), then refine it (rename and mutualize stuff in mixins, complex fields ex. list & i18n), finally integrate it with existing models & data.
 - A BROKEN MODEL IS USELESS. Always check that your import model still works : when you start working, when you stop working, when you make a change. It's very easy to do. "Works" doesn't mean without Resource errors, but without model errors and with at least some Resources being created.
 - Description : put useful info : samples values, what, how, explanation of configuration (ex. how indexInId and default are used to build ids), how it is planned to evolve...
 - if some existing model & their data are missing in the Datacore, that shouldn't stop you from designing your own version of it, it should even be trivial since you already have their data among your own. Later it won't be any harder to unify and synchronize both. So if city & country model is not ready yet, just look at OpenElec import model : it defines its own city & country model.
 
-(TO BE ENRICHED) Upcoming :
+### (TO BE ENRICHED) Upcoming :
 - i18n : for now keep them as string fields. LATER ex. a "o:name" i18n-typed field with "o:name.fr" internal field name imports its French value. EVEN LATER auto choice of default language according to context (from user & request to import conf to Resource to model) may be developed in the server and / or import tool.
 - id defined using fields of linked resources, and not only linked resource full ids (besides local fields)
 - ancestors defined independently from id (indexInId)
