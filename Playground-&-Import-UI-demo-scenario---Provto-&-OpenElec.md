@@ -79,13 +79,20 @@ Fill the indexInId column (see below) to build IDs (ex. FR/75/Paris) out of othe
 
 NB. for now that's the only way to build IDs, besides hacking the import javascript.
 
+### Define Resource linking
+There are two ways : autolinking and ID-based linking.
+
+In each line, Datacore autolinks Resources together(fills their Resource-typed fields with URIs) if there is a single candidate concrete type for the link type (Resource-typed field).
+
+Otherwise (ex. geo_City:parent being of type o:Ancestor_0 which is shared by geo:Department_0, geo:Region_0, geo:Country_0 types), you must specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode) in additional Field name columns.
+
 ### Refine models iteratively
 Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), refine prefixes, try over more data...
 
-### details
+### More details
 (TO BE ENRICHED) More about CSV model definition :
 - ID (of Resources within their Model) : built out of fields (indexInId column) ; LATER generated, or custom in Javascript
-- linking : specify linked Resource type (Data type column), then if autolinking between Resources parsed within each row is not enough, specify linked Resource ID fields using dotted path ex. elec_Elector:birthCity.INSEECode=FR
+- linking : specify linked Resource type (Data type column), then if autolinking between Resources parsed within each row is not enough, specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode) in additional Field name columns
 - Internal field name : if not provided will use Field name. Resource-typed fields don't need Internal field name because their value is filled by linking (auto, id-based...). As an exception, (Datacore or external Web) Resource URLs are accepted as value.
 - default value, ex. for id field when none to ease import
 - merge across lines : when the same Resource (same URI ID) is parsed in several different lines, its values are the first non-empty, non-default values, else default if any (see above), else empty (i.e. not sent to Datacore), save for "multiple" fields (see below).
