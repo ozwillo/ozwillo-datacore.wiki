@@ -48,7 +48,7 @@ It all starts with a flat export of all your Data, containing your leaf, core bu
 
 => have a look at OpenElec sample data https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/oasis-donnees-metiers-openelec.csv
 
-- Don't start without data, models need data, else your models will be empty shells that will fold like a card castle.
+- Don't start without data, models need data, else your models will be empty shells that will never be able to import any of your real data.
 - Don't import each one of your database tables, it negates Datacore flexibility in defining models and is overall much harder (to link them, to evolve them towards a better structure)
 - In a first time (to design the right model), you only need a meaningful extract of your data, not your whole data. 50 or even 5 lines may be enough if they're meaningful enough.
 - There are a lot of ways to get CSV out of SQL : using a web or desktop database management tool, using ETL such as [Talend](http://www.talend.com), using online tools such as http://codebeautify.org/sql-to-csv-converter . Open Office allows to convert SQL to CSV by connecting to some databases, see http://grasswiki.osgeo.org/wiki/Openoffice.org_with_SQL_Databases , and same for Excel, see http://jmerrell.com/2011/06/30/connect-excel-external-data-source/ .
