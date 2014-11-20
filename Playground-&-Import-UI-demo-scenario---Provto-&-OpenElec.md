@@ -103,7 +103,7 @@ Do the previous steps over and over, rename and mutualize some fields in commonl
 - multiple, for list values : when the same Resource (same URI ID) is parsed in several different lines, the value of a "multiple" field is the list of its values across all lines
 - Mixin : ex. geo:City_0 or geoi:City_0. If not prefixed, a default domain prefix is used instead. If not suffixed by major version number, '_0' is added instead.
 - Field name : ex. geo_City:name or geoi:name. If not prefixed, a model field prefix is generated using a default domain prefix and used instead.
-- Data type : string, date, list, boolean, int, float, long, double, or any model type (ex. geo:City_0 or geoi:City_0)
+- Data type : string, date (ISO8601 format ex. 2014-11-20T16:47:56.761+01:00, uses moment.js), list, boolean (only the string "true" means true), int, float, long, double, or any model type (ex. geo:City_0 or geoi:City_0)
 - Is Mixin : i.e. can't be instanciated on its own
 - Has Mixins : comma-separated values, values being mixin or model type (defined in Mixin column in another line)
 - ancestors : having the o:Ancestor_0 mixin (to be defined with list (multiple) field o:ancestors of type o:Ancestor_0) triggers this field to be filled by the list of ancestors i.e. linked Resources used to build its id (Resource-typed fields having a valid indexInId) and their own ancestors
