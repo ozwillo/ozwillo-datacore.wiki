@@ -17,7 +17,7 @@ pli:city : it's got type(s), a name, (an italian id ISTAT), it's in a country (I
 
 let's see another exemple, companies :
 
-co:company_0 : another kind of resource, it's got a city, an italian kind of activity (ATECO), and by clicking on ":" you can get all companies that have the same kind of activity ex. hairdresser => click on it, here there is only one hairdresser
+co:company_0 : another kind of resource, it's got a city, an italian kind of activity (ATECO), and by clicking on ":" you can get all companies that have the same kind of activity ex. "Lavori_generali_di_costruzione_di_edifici" => click on it, here there are two constrution company
 
 ### Models :
 are themselves persisted as Resources (metamodel), so you can have a look at them in the exact same way => click dcmo:model_0
