@@ -8,6 +8,7 @@
 * [[Troubleshooting FAQ]]
 * [[Model and Features FAQ]]
 * [[A pragmatic Semantic Web Approach]]
+* [Naming rules](https://github.com/pole-numerique/oasis-datacore/wiki/Naming-rules)
 
 ## For Datacore developers
 * [[MongoDB Quickstart]]
