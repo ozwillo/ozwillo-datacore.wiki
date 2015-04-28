@@ -101,7 +101,8 @@ Otherwise (ex. geo_City:parent being of type o:Ancestor_0 which is shared by geo
 Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), define or refine prefixes for each Field name (ex. geo_City:name or geoi:name) and Mixin (ex. geo:City or geoi:City), try to import more data...
 
 ### Rules to be followed (Phase 2)
-- each mixin must have its own prefix, which must be concise
+- each mixin must have its own prefix, which must be concise, lower case, alphanumeric only (no dot, underscore...), and be an acronym in English that means something that anybody can understand. The mixin suffix must be the best possible business-specific name, in the most appropriate language, and has not to be unique. The mixin name ends by an underscore followed by the model major version. Ex. geoci:City_0
+- each field name is unique (save if it is inherited / overriden) and reuses its model's prefix. Ex. geoci:name.
 
 
 ## More details
