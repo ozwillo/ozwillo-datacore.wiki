@@ -68,9 +68,13 @@ Both phases are about defining models for your data and importing both, but each
 ### define models around it (Phase 1 only)
 Then, define the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
 
+Create a new file with Open/LibreOffice (or Excel but see above warnings) and import this title line:
+
+    Mixin	Field name	ORIG Field name	Data type	Precision	Multiple	Description	Internal field name	ORIG Internal field name	defaultValue	defaultLanguage	indexInId	indexInParents	queryNames	isInstanciable	isStorage	isDefinition	Has Mixins	Inherits	fieldAndMixins	isHistorizable	isContributable	documentation	maxScan	storageModel	importDefaultOnly	importAutolinkedOnly	useIdForParent	evalAsJs	dontEncodeIdInUri	jsFunctionToEval	isInRefMixin	useIdForRefMixin	useParentForRefMixin	specificToCountryLanguage
+
 => have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
 
-Copy and transpose the column title line of your data to the "Internal field name" column, then for each one fill columns : "Field name", "Mixin" (where it resides / can be grouped in), "Data type" (ex. String).
+Copy and transpose the column title line of your data to the "Internal field name" column (below its own title), then for each one fill columns : "Field name", "Mixin" (where it resides / can be grouped in), "Data type" (ex. String).
 
 #### Then import both model and data
 => click on "import" (by default, imports OpenElec)
@@ -122,7 +126,7 @@ Do the previous steps over and over, rename and mutualize some fields in commonl
 - ancestors : having the o:Ancestor_0 mixin (to be defined with list (multiple) field o:ancestors of type o:Ancestor_0) triggers this field to be filled by the list of ancestors i.e. linked Resources used to build its id (Resource-typed fields having a valid indexInId) and their own ancestors
 - Documentation column : the mixin's own. Description & Precision columns are merged in the field's dcmf:documentation
 - i18n
-- 
+- jsFunctionToEval column: ex. hashCodeId (produced hashes are always the same), or also hashids.encode
 
 ### (TO BE ENRICHED) More...
 - error types : missingIdFields, cantFindAncestorAmongParsedResources, ancestorHasNotAncestorMixin, ancestorHasNotDefinedAncestors, modelWasThoughtToBeMixinAndMustBeReparsed, missingSubFields, missingReferencedMixins, unknownReferencedMixin
