@@ -107,6 +107,9 @@ Do the previous steps over and over, rename and mutualize some fields in commonl
 ### Rules to be followed (Phase 2)
 - each mixin must have its own prefix, which must be concise, lower case, alphanumeric only (no dot, underscore...), and be an acronym in English that means something that anybody can understand. The mixin suffix must be the best possible business-specific name, in the most appropriate language, and has not to be unique. The mixin name ends by an underscore followed by the model major version. Ex. geoci:City_0
 - each field name is unique (save if it is inherited / overriden) and reuses its model's prefix. Ex. geoci:name.
+- each field must describe what is allowed, the rules that decide it (for now written in human language), and provide one or two examples.
+- inherited fields (defined in an inherited mixin) can be overriden, but only (if semantically allowed and) in a more specific manner that would still be consistent with the overriden field. Ex. a date field can't become an int, and incompatible rules written in Description are forbidden.
+- each mixin must have the o:Displayable mixin (or inherit from it) and define (in its Description) the rule that builds its odisp:name field, which allows to display an informative title about it and is a kind of more human-readable URI.
 
 
 ## More details
