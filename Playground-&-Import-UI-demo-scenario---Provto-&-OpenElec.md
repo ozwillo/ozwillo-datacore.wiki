@@ -74,7 +74,7 @@ Create a new file with Open/LibreOffice (or Excel but see above warnings) and im
 
 => have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
 
-Copy and transpose the column title line of your data to the "Internal field name" column (below its own title), then for each one fill columns : "Field name", "Mixin" (where it resides / can be grouped in), "Data type" (ex. String).
+Copy and transpose the column title line of your data to the "Internal field name" column (below its own title), then for each one fill columns : "Field name", "Data type" (ex. String, see available ones on the Playground) and "Mixin" (where it resides / can be grouped in).
 
 #### Then import both model and data
 => click on "import" (by default, imports OpenElec)
