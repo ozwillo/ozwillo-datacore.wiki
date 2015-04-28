@@ -58,14 +58,21 @@ It all starts with a flat export of all your Data, containing your leaf, core bu
 - **CSV separator is ',' (comma)** and not ';' (semicolon). Beware, Excel produces ';', so rather use Open/LibreOffice Calc or a Google Doc sheet. Beware, sometimes importing a CSV (that comes from an export of your DB) in Excel or Open/LibreOffice uses several such separators all at once, which will **corrupt your data**.
 - **Beware of upper vs lower case**, especially since these softwares can easily put first letters in upper case : model CSV title line is case-agnostic, but everything else is not !
 
-### define models around it
+Both phases consist in (almost) all of the following substeps.
+
+### Phase 1 vs Phase 2
+Both phases are about defining models for your data and importing both, but each has a different purpose.
+- first, in Phase 1 you define trivial (obvious, with the same name and fields) models around your data. Its purpose is to focus on what you know best: your business, and translate it to Datacore.
+- secondly, in Phase 2 you reconcile those trivial models with already existing Datacore models, in a series of refactoring (renaming, refining) steps that each brings your models closer to those that already exist, for each model successively.
+
+### define models around it (Phase 1 only)
 Then, define the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
 
 => have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
 
 Copy and transpose the column title line of your data to the "Internal field name" column, then for each one fill columns : "Field name", "Mixin" (where it resides / can be grouped in), "Data type" (ex. String).
 
-### Then import both model and data
+#### Then import both model and data
 => click on "import" (by default, imports OpenElec)
 
 At the bottom, there is a Datacore playground where imported resources can be browsed.
@@ -90,8 +97,11 @@ In each line, Datacore autolinks Resources together(fills their Resource-typed f
 
 Otherwise (ex. geo_City:parent being of type o:Ancestor_0 which is shared by geo:Department_0, geo:Region_0, geo:Country_0 types), you must specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode) in additional Field name columns.
 
-### Refine models iteratively
+### From there, refine models iteratively (Phase 2)
 Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), define or refine prefixes for each Field name (ex. geo_City:name or geoi:name) and Mixin (ex. geo:City or geoi:City), try to import more data...
+
+### Rules to be followed (Phase 2)
+- each mixin must have its own prefix, which must be concise
 
 
 ## More details
@@ -109,21 +119,21 @@ Do the previous steps over and over, rename and mutualize some fields in commonl
 - Is Mixin : i.e. can't be instanciated on its own
 - Has Mixins : comma-separated values, values being mixin or model type (defined in Mixin column in another line)
 - ancestors : having the o:Ancestor_0 mixin (to be defined with list (multiple) field o:ancestors of type o:Ancestor_0) triggers this field to be filled by the list of ancestors i.e. linked Resources used to build its id (Resource-typed fields having a valid indexInId) and their own ancestors
-- Description & Precision columns are merged in the field's dcmf:documentation
-- Documentation : the mixin's own
+- Documentation column : the mixin's own. Description & Precision columns are merged in the field's dcmf:documentation
+- i18n
+- 
 
 ### (TO BE ENRICHED) More...
 - error types : missingIdFields, cantFindAncestorAmongParsedResources, ancestorHasNotAncestorMixin, ancestorHasNotDefinedAncestors, modelWasThoughtToBeMixinAndMustBeReparsed, missingSubFields, missingReferencedMixins, unknownReferencedMixin
 - warning types : noColumnForFieldInternalName, noConfForId
 
 ### (TO BE ENRICHED) Good practices :
-- A MODEL WITH NO DATA IS A BROKEN MODEL. Start from the data, not the model : get some real data first, then design a trivial model for it (put column names in "Internal field name" column, autolinking), then link it besides autolinking (id building, id-based linking), then refine it (rename and mutualize stuff in mixins, complex fields ex. list & i18n), finally integrate it with existing models & data.
-- A BROKEN MODEL IS USELESS. Always check that your import model still works : when you start working, when you stop working, when you make a change. It's very easy to do. "Works" doesn't mean without Resource errors, but without model errors and with at least some Resources being created.
+- **A MODEL WITH NO DATA IS A BROKEN MODEL**. Start from the data, not the model : get some real data first, then design a trivial model for it (put column names in "Internal field name" column, autolinking), then link it besides autolinking (id building, id-based linking), then refine it (rename and mutualize stuff in mixins, complex fields ex. list & i18n), finally integrate it with existing models & data.
+- **A BROKEN MODEL IS USELESS**. Always check that your import model still works : when you start working, when you stop working, when you make a change. It's very easy to do. "Works" doesn't mean without Resource errors, but without model errors and with at least some Resources being created.
 - Description : put useful info : samples values, what, how, explanation of configuration (ex. how indexInId and default are used to build ids), how it is planned to evolve...
 - if some existing model & their data are missing in the Datacore, that shouldn't stop you from designing your own version of it, it should even be trivial since you already have their data among your own. Later it won't be any harder to unify and synchronize both. So if city & country model is not ready yet, just look at OpenElec import model : it defines its own city & country model.
 
-### (TO BE ENRICHED) Upcoming :
-- i18n : for now keep them as string fields. LATER ex. a "o:name" i18n-typed field with "o:name.fr" internal field name imports its French value. EVEN LATER auto choice of default language according to context (from user & request to import conf to Resource to model) may be developed in the server and / or import tool.
+### (TO BE ENRICHED) Upcoming:
 - id defined using fields of linked resources, and not only linked resource full ids (besides local fields)
 - ancestors defined independently from id (indexInId)
 - scripted ids : for now ids must be built by client apps, and import only supports building ids out of fields (using indexInId). LATER ids may become scripted in JavaScript, in (user-forked) import tool, and / or in server-side script engine executing model.idJsScript, and provide useful functions (hash(), random()...)
