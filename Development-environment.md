@@ -21,8 +21,8 @@ as in https://gist.github.com/P7h/9741922
     update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.8.0_20/bin/javac 2000
     update-alternatives --install /usr/bin/javaws javaws /usr/lib/jvm/jdk1.8.0_20/bin/javaws 2000
 
-    # Java HotSpot(TM) Server VM warning: ignoring option MaxPermSize=128m; support was removed in 8.0
-    # => replaced by Metaspace which is unlimited http://stackoverflow.com/questions/18339707/permgen-elimination-in-jdk-8
+NB. Java HotSpot(TM) Server VM warning: ignoring option MaxPermSize=128m; support was removed in 8.0
+=> replaced by Metaspace which is unlimited http://stackoverflow.com/questions/18339707/permgen-elimination-in-jdk-8
 
 and in Eclipse added through Window > Preferences and then Maven > update project
 and in bin/eclipse44oasis :
