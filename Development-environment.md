@@ -25,23 +25,23 @@ NB. Java HotSpot(TM) Server VM warning: ignoring option MaxPermSize=128m; suppor
 => replaced by Metaspace which is unlimited http://stackoverflow.com/questions/18339707/permgen-elimination-in-jdk-8
 
 and in Eclipse added through Window > Preferences and then Maven > update project
-and in bin/eclipse44oasis :
+and in bin/eclipse44oasis (chmod +x ) :
 
     # eclipse44 fix on ubuntu 14 see http://www.kaibader.de/fix-eclipse-luna-display-on-ubuntu-14-04/
     export SWT_GTK3=0
     export UBUNTU_MENUPROXY=0
 
-### [Maven 3](https://maven.apache.org/docs/3.3.1/release-notes.html)
+### [Maven 3](https://maven.apache.org/docs/3.3.1/release-notes.html
 (requires Java)
 
-Get and install the [latest Maven 3.0.x](http://maven.apache.org/docs/3.0.5/release-notes.html). For instance on Linux :
+Get and install the [latest Maven 3.0.x](TODO http://maven.apache.org/docs/3.0.5/release-notes.html). For instance on Linux :
 
-    wget http://apache.crihan.fr/dist/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz -O /tmp/apache-maven-3.0.5-bin.tar.gz
-    tar xfz /tmp/apache-maven-3.0.5-bin.tar.gz ~/.
+    wget TODO http://apache.crihan.fr/dist/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz -O /tmp/apache-maven-3.0.5-bin.tar.gz
+    tar xfz TODO /tmp/apache-maven-3.0.5-bin.tar.gz ~/.
 
 including setup of its environment variables : MAVEN_HOME, PATH but also MAVEN_OPTS (to increase memory, which is required ; or to setup debugging). For instance on Linux, edit your ~/.bashrc :
 
-    export MAVEN_HOME=~/dev/apache-maven-3.0.5
+    export MAVEN_HOME=TODO ~/dev/apache-maven-3.0.5
     export PATH=$MAVEN_HOME/bin:$PATH
     export MAVEN_OPTS="-XX:MaxPermSize=128m $MAVEN_OPTS"
     #export MAVEN_OPTS="-Xmx512m $MAVEN_OPTS"
@@ -49,7 +49,7 @@ including setup of its environment variables : MAVEN_HOME, PATH but also MAVEN_O
 
 If running it from Eclipse, configure it in Eclipse as an "external installation" of Maven.
 
-Tested on maven 3.0.4 & 3.0.5.
+Tested on maven 3.3.1, OLD 3.0.4 & 3.0.5.
 
 ### Git
 In order to learn how to set up Git, see: http://help.github.com/set-up-git-redirect
