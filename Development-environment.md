@@ -43,6 +43,7 @@ including setup of its environment variables : MAVEN_HOME, PATH but also MAVEN_O
 
     export MAVEN_HOME=TODO ~/dev/apache-maven-3.0.5
     export PATH=$MAVEN_HOME/bin:$PATH
+    # NB. this is useless on Java 8 since no more PermGen space
     export MAVEN_OPTS="-XX:MaxPermSize=128m $MAVEN_OPTS"
     #export MAVEN_OPTS="-Xmx512m $MAVEN_OPTS"
     #export MAVEN_OPTS="-Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,address=8002,server=y,suspend=n"
