@@ -174,7 +174,7 @@ On the opposite, tests are useless in the "main" maven build (but with cobertura
 ------
 ## OBSOLETE
 
-### OBSOLETE Java 7
+### Java 7
 Get [JDK 7 from Oracle](http://www.oracle.com/technetwork/java/javase/downloads/index.html), unpack and install it, setup the JAVA_HOME environment variable to target it (on Linux, in ~/.bashrc or on Ubuntu & Debian using alternatives).
 
 Or from command line only : on Debian Wheezy do
