@@ -6,7 +6,7 @@ On Ubuntu, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on
     echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
     sudo apt-get update
-    sudo apt-get install mongodb-10gen
+    sudo apt-get install mongodb-org=2.6.9
 
 On Debian, replace the first line by, as said at http://docs.mongodb.org/manual/tutorial/install-mongodb-on-debian/ :
 
