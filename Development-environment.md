@@ -10,7 +10,28 @@ In details : see below.
 ### MongoDB
 See [[MongoDB Quickstart]]
 
-### Java 7
+### Java 8
+sur ubuntu 14 32bits (WARNING rather 64 bits outside development environment) :
+as in https://gist.github.com/P7h/9741922
+
+    /usr/bin/wget --no-check-certificate --no-cookies --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u20-b26/jdk-8u20-linux-i586.tar.gz
+    su
+    tar xfz jdk-8u20-linux-i586.tar.gz -C /usr/lib/jvm
+    update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.8.0_20/bin/java 2000
+    update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.8.0_20/bin/javac 2000
+    update-alternatives --install /usr/bin/javaws javaws /usr/lib/jvm/jdk1.8.0_20/bin/javaws 2000
+
+# Java HotSpot(TM) Server VM warning: ignoring option MaxPermSize=128m; support was removed in 8.0
+# => replaced by Metaspace which is unlimited http://stackoverflow.com/questions/18339707/permgen-elimination-in-jdk-8
+
+and in Eclipse added through Window > Preferences and then Maven > update project
+and in bin/eclipse44oasis :
+
+    # eclipse44 fix on ubuntu 14 see http://www.kaibader.de/fix-eclipse-luna-display-on-ubuntu-14-04/
+    export SWT_GTK3=0
+    export UBUNTU_MENUPROXY=0
+
+### OLD Java 7
 Get [JDK 7 from Oracle](http://www.oracle.com/technetwork/java/javase/downloads/index.html), unpack and install it, setup the JAVA_HOME environment variable to target it (on Linux, in ~/.bashrc or on Ubuntu & Debian using alternatives).
 
 Or from command line only : on Debian Wheezy do
