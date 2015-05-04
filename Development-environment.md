@@ -58,7 +58,7 @@ If you don't have one, you need to generate your ssh identity.
 
 Linux : 
 
-    ssh-keygen -t dsa  
+    ssh-keygen -t TODO rsa  
 
 Windows (in the cygwin shell):
 
