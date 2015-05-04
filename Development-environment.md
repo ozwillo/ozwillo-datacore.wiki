@@ -31,7 +31,7 @@ and in bin/eclipse44oasis (chmod +x ) :
     export SWT_GTK3=0
     export UBUNTU_MENUPROXY=0
 
-### [Maven 3](https://maven.apache.org/docs/3.3.1/release-notes.html
+### [Maven 3](https://maven.apache.org/docs/3.3.1/release-notes.html)
 (requires Java)
 
 Get and install the [latest Maven 3.0.x](TODO http://maven.apache.org/docs/3.0.5/release-notes.html). For instance on Linux :
