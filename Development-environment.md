@@ -3,14 +3,14 @@ The current page gives details about how to set up your development environment.
 ## System dependencies
 In short :
 
-* **Required** : [MongoDB 2.6(.9)](http://docs.mongodb.org/manual/installation/), Oracle's [JDK 8(.0_20)](http://www.oracle.com/technetwork/java/javase/downloads/index.html), [Maven](https://maven.apache.org/docs/3.3.1/release-notes.html), [git](http://help.github.com/set-up-git-redirect), openssh _(for git)_
+* **Required** : [MongoDB 2.6](http://docs.mongodb.org/manual/installation/), Oracle's [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html), [Maven 3](https://maven.apache.org/docs/3.3.1/release-notes.html), [git](http://help.github.com/set-up-git-redirect), openssh _(for git)_
 
 In details : see below.
 
-### MongoDB 2.6(.9)
+### [MongoDB 2.6(.9)](http://docs.mongodb.org/manual/installation/)
 See [[MongoDB Quickstart]]
 
-### Java 8(.0_20)
+### [Java 8(.0_20)](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 sur ubuntu 14 32bits (WARNING rather 64 bits outside development environment) :
 as in https://gist.github.com/P7h/9741922
 
@@ -31,7 +31,7 @@ and in bin/eclipse44oasis :
     export SWT_GTK3=0
     export UBUNTU_MENUPROXY=0
 
-### Maven
+### [Maven 3](https://maven.apache.org/docs/3.3.1/release-notes.html)
 (requires Java)
 
 Get and install the [latest Maven 3.0.x](http://maven.apache.org/docs/3.0.5/release-notes.html). For instance on Linux :
