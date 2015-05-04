@@ -3,14 +3,14 @@ The current page gives details about how to set up your development environment.
 ## System dependencies
 In short :
 
-* **Required** : [MongoDB](http://docs.mongodb.org/manual/installation/), Oracle's [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html), [Maven](http://maven.apache.org/docs/2.2.1/release-notes.html), [git](http://help.github.com/set-up-git-redirect), openssh _(for git)_
+* **Required** : [MongoDB 2.6(.9)](http://docs.mongodb.org/manual/installation/), Oracle's [JDK 8(.0_20)](http://www.oracle.com/technetwork/java/javase/downloads/index.html), [Maven](https://maven.apache.org/docs/3.3.1/release-notes.html), [git](http://help.github.com/set-up-git-redirect), openssh _(for git)_
 
 In details : see below.
 
-### MongoDB
+### MongoDB 2.6(.9)
 See [[MongoDB Quickstart]]
 
-### Java 8
+### Java 8(.0_20)
 sur ubuntu 14 32bits (WARNING rather 64 bits outside development environment) :
 as in https://gist.github.com/P7h/9741922
 
