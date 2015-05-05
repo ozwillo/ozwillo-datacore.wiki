@@ -55,11 +55,11 @@ Tested on maven 3.3.1, OLD 3.0.4 & 3.0.5.
 ### Git
 In order to learn how to set up Git, see: http://help.github.com/set-up-git-redirect
 
-If you don't have one, you need to generate your ssh identity.
+If you don't have one, you need to generate your ssh identity (see https://help.github.com/articles/generating-ssh-keys/).
 
 Linux : 
 
-    ssh-keygen -t TODO rsa  
+    ssh-keygen -t rsa -C "your_email@example.com"  
 
 Windows (in the cygwin shell):
 
