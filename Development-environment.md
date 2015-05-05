@@ -10,16 +10,16 @@ In details : see below.
 ### [MongoDB 2.6(.9)](http://docs.mongodb.org/manual/installation/)
 See [[MongoDB Quickstart]]
 
-### [Java 8(.0_20)](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+### [Java 8(.0_45)](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 sur ubuntu 14 32bits (WARNING rather 64 bits outside development environment) :
 as in https://gist.github.com/P7h/9741922
 
-    /usr/bin/wget --no-check-certificate --no-cookies --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u20-b26/jdk-8u20-linux-i586.tar.gz
+    /usr/bin/wget --no-check-certificate --no-cookies --header "Cookie: oraclelicense=accept-securebackup-cookie" http://download.oracle.com/otn-pub/java/jdk/8u45-b14/jdk-8u45-linux-i586.tar.gz
     su
-    tar xfz jdk-8u20-linux-i586.tar.gz -C /usr/lib/jvm
-    update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.8.0_20/bin/java 2000
-    update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.8.0_20/bin/javac 2000
-    update-alternatives --install /usr/bin/javaws javaws /usr/lib/jvm/jdk1.8.0_20/bin/javaws 2000
+    tar xfz jdk-8u45-linux-i586.tar.gz -C /usr/lib/jvm
+    update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.8.0_45/bin/java 2000
+    update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.8.0_45/bin/javac 2000
+    update-alternatives --install /usr/bin/javaws javaws /usr/lib/jvm/jdk1.8.0_45/bin/javaws 2000
 
 NB. Java HotSpot(TM) Server VM warning: ignoring option MaxPermSize=128m; support was removed in 8.0
 => replaced by Metaspace which is unlimited http://stackoverflow.com/questions/18339707/permgen-elimination-in-jdk-8
