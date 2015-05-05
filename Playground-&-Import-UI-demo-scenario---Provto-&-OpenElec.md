@@ -1,5 +1,5 @@
 ## Datacore Playground
-An Open Linked Data Cloud, what's that ? a picture is worth than one thousand words !
+An Open Linked Data Cloud, what's that ? a picture is worth a thousand words !
 
 ### => Welcome to the Datacore Playground !
 https://data.ozwillo-dev.eu/dc-ui/index.html
