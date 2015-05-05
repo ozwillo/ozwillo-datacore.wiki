@@ -29,9 +29,10 @@ To download see : http://eclipse.org/downloads/packages/eclipse-ide-java-develop
 
 To configure the Maven Project:
 
-In Eclipse through "Window > Preferences" and then "Maven > update project" and in bin/eclipse44oasis (chmod +x ) :
+In Eclipse through "Window > Preferences" and then "Maven > update project". 
+In bin/eclipse44oasis (chmod +x ).
 
-    # eclipse44 fix on ubuntu 14 see http://www.kaibader.de/fix-eclipse-luna-display-on-ubuntu-14-04/
+# eclipse44 fix on ubuntu 14 see "http://www.kaibader.de/fix-eclipse-luna-display-on-ubuntu-14-04/" :
     export SWT_GTK3=0
     export UBUNTU_MENUPROXY=0
 
