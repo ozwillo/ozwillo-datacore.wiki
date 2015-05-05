@@ -42,7 +42,7 @@ A fix for Eclipse44 on ubuntu 14 (see http://www.kaibader.de/fix-eclipse-luna-di
 
 Get and install the [latest Maven 3.0.x](TODO http://maven.apache.org/docs/3.0.5/release-notes.html). For instance on Linux :
 
-    wget TODO http://apache.crihan.fr/dist/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz -O /tmp/apache-maven-3.0.5-bin.tar.gz
+    wget http://apache.crihan.fr/dist/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz -O /tmp/apache-maven-3.0.5-bin.tar.gz
     tar xfz TODO /tmp/apache-maven-3.0.5-bin.tar.gz ~/.
 
 including setup of its environment variables : MAVEN_HOME, PATH but also MAVEN_OPTS (to increase memory, which is required ; or to setup debugging). For instance on Linux, edit your ~/.bashrc :
