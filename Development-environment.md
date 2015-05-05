@@ -24,7 +24,7 @@ as in https://gist.github.com/P7h/9741922
 NB. Java HotSpot(TM) Server VM warning: ignoring option MaxPermSize=128m; support was removed in 8.0
 => replaced by Metaspace which is unlimited http://stackoverflow.com/questions/18339707/permgen-elimination-in-jdk-8
 
-## [Eclipse (4.4.2 - luna)] (http://eclipse.org/downloads/packages/eclipse-ide-java-developers/lunasr2)
+### [Eclipse (4.4.2 - luna)] (http://eclipse.org/downloads/packages/eclipse-ide-java-developers/lunasr2)
 To download see : http://eclipse.org/downloads/packages/eclipse-ide-java-developers/lunasr2
 
 To configure the Maven Project:
@@ -32,7 +32,8 @@ To configure the Maven Project:
 In Eclipse through "Window > Preferences" and then "Maven > update project". 
 In bin/eclipse44oasis (chmod +x ).
 
-Eclipse44 fix on ubuntu 14 (see http://www.kaibader.de/fix-eclipse-luna-display-on-ubuntu-14-04/) :
+A fix for Eclipse44 on ubuntu 14 (see http://www.kaibader.de/fix-eclipse-luna-display-on-ubuntu-14-04/):
+
     export SWT_GTK3=0
     export UBUNTU_MENUPROXY=0
 
