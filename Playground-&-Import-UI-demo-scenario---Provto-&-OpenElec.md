@@ -86,7 +86,7 @@ At the bottom, there is a Datacore playground where imported resources can be br
 Above, it displays : parsed CSV, built Resources or their parsing errors (missingIdFields...) or warnings if any, POSTed Resources or their Datacore errors. This is displayed for Data Resources, or if models are broken for Model Resources.
 
 ### Define Resource IDs building
-To be created, a Resource needs a well unique URI, that is http://data.oasis-eu.org/dc/TYPE/ID , where TYPE is its concrete model type. So you need to define in model import configuration how IDs are built for each Resource type.
+To be created, a Resource needs a well unique URI, that is http://data.oasis-eu.org/dc/type/TYPE/ID , where TYPE is its concrete model type. So you need to define in model import configuration how IDs are built for each Resource type.
 
 Fill the indexInId column (see below) to build IDs (ex. FR/75/Paris) out of other fields (ex. values FR, 75, Paris).
 - Using Resource-typed fields (ex. geo:City_0 model's geo_City:country link of type geo_Country_0) for this purpose means using the linked Resource's own ID (ex. FR). 
