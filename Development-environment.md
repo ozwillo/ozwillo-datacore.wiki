@@ -47,7 +47,8 @@ Get and install the [latest Maven 3.0.x](TODO http://maven.apache.org/docs/3.0.5
 
 including setup of its environment variables : MAVEN_HOME, PATH but also MAVEN_OPTS (to increase memory, which is required ; or to setup debugging). For instance on Linux, edit your ~/.bashrc :
 
-    export MAVEN_HOME=TODO ~/dev/apache-maven-3.0.5
+    # go to repertory before /dev, then set the MAVEN_HOME var-env as next
+    export MAVEN_HOME=~/dev/apache-maven-3.0.5
     export PATH=$MAVEN_HOME/bin:$PATH
     # NB. this is useless on Java 8 since no more PermGen space
     export MAVEN_OPTS="-XX:MaxPermSize=128m $MAVEN_OPTS"
