@@ -116,5 +116,8 @@ So to repair your development MongoDB, just do this :
     sudo -u mongodb -g mongodb mongod -dbpath /var/lib/mongodb --repair
     # ALT in production, to repair to : mongod -dbpath /var/lib/mongodb --repair --repairpath=REPAIRPATH
     # and test : mongod -dbpath REPAIRPATH
+    # patch rights (not enough to do sudo -u mongodb -g mongodb...)
+    chown -R mongodb /var/lib/mongodb/
+    chgrp -R mongodb /var/lib/mongodb/
     # restart (BEWARE doesn't work without sudo even as root !)
     sudo service mongodb start
