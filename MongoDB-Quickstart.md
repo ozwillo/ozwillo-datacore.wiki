@@ -76,6 +76,16 @@ NB. in production, MongoDB 64 bits is required, which will be automatically chos
 NB. to check your system : ```lsb_release -a```
 
 
+## FAQ - can't start, "Unknown job: mongod":
+Solution: must use sudo, even as root, because is an Upstart job http://stackoverflow.com/questions/23558116/unable-to-connect-mongodb-connection-refused
+
+
+## FAQ - "can't map file memory" error:
+You're probably using a 32 bits MongoDB deployment (which is fine unless you're not in development environment) and the 4GB limit has been hit.
+
+Solution: find out your biggest collections (ex. http://joey.aghion.com/listing-mongodb-collections-by-size/), drop some (db.myCollection.drop()), compact your database by stopping the server (only db.repairDatabase() in mongo shelle doesn't work) and doing a repair (see below), then check how much you've gained by db.stats(). More about space management [here](http://blog.mongolab.com/2014/01/managing-disk-space-in-mongodb/).
+
+
 ## FAQ - recover from crash :
 
 ### problem : no mongo process, even when trying to start it
@@ -95,14 +105,12 @@ As said at http://docs.mongodb.org/manual/tutorial/recover-data-following-unexpe
 * (for usual development deployments) not running as part of a replica set AND do not have journaling enabled : --repair optionally with --repairpath to write repaired files to
 
 So to repair your development MongoDB, just do this :
-
+    
     su
     rm /var/lib/mongodb/mongod.lock
-    # direct repair
-    mongod -dbpath /var/lib/mongodb --repair
+    # direct repair (with the right file rights)
+    sudo -u mongodb -g mongodb mongod -dbpath /var/lib/mongodb --repair
     # ALT in production, to repair to : mongod -dbpath /var/lib/mongodb --repair --repairpath=REPAIRPATH
     # and test : mongod -dbpath REPAIRPATH
-    # change rights (or give user mongodb a HOME a do it as him)
-    chown -R mongodb /var/lib/mongodb/
-    chgrp -R mongodb /var/lib/mongodb/
-    service mongodb start
+    # restart (BEWARE doesn't work without sudo even as root !)
+    sudo service mongodb start
