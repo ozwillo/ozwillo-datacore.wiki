@@ -86,6 +86,10 @@ You're probably using a 32 bits MongoDB deployment (which is fine unless you're 
 Solution: find out your biggest collections (ex. http://joey.aghion.com/listing-mongodb-collections-by-size/), drop some (db.myCollection.drop()), compact your database by stopping the server (only db.repairDatabase() in mongo shelle doesn't work) and doing a repair (see below), then check how much you've gained by db.stats(). More about space management [here](http://blog.mongolab.com/2014/01/managing-disk-space-in-mongodb/).
 
 
+## FAQ - server crash while doing big map/reduces:
+Causes: either TODO known bug, or 32 bits MongoDB deployment (see above)
+
+
 ## FAQ - recover from crash :
 
 ### problem : no mongo process, even when trying to start it
