@@ -46,7 +46,7 @@ https://data.ozwillo-dev.eu/dc-ui/import/index.html
 ### It all starts with (your) data
 It all starts with a flat export of all your Data, containing your leaf, core business data (ex. Elector), but also classfying, colder data (ex. Electoral List). Think of it as a view on ALL of your data.
 
-=> have a look at OpenElec sample data https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/oasis-donnees-metiers-openelec.csv
+=> have a look at OpenElec sample data https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
 
 - **Don't start without data**, models need data, else your models will be empty shells that will never be able to import any of your real data. And after each change to your models CSV, run import of both your models AND data, otherwise if when later import of your data fails, you won't know which change is the cause.
 - **Don't import each one of your database tables separately**, it negates Datacore flexibility in defining models and is overall much harder (to link them, to evolve them towards a better structure). You need to have a SINGLE csv file for all your tables. That's because for each line, Datacore Import tool imports one Resource of each type. For instance, if you have Elector & Street table, do ````select * from elector inner join street on elector.streetHeLivesInId = street.id```` , then for each line Datacore Import tool will import one Product and one Elector and link Elector to Street (and if Street already exists it will be reused & merged).
@@ -68,13 +68,11 @@ Both phases are about defining models for your data and importing both, but each
 ### define models around it (Phase 1 only)
 Then, define the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
 
-Create a new file with Open/LibreOffice (or Excel but see above warnings) and import this title line:
+Download and open the model template [using OpenOffice](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.ods) or [as CSV](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.csv) and save it in a new file. For now, don't change this file's first three lines (title, doc and defaults) and start working below.
 
-    Mixin	Field name	ORIG Field name	Data type	Precision	Multiple	Description	Internal field name	ORIG Internal field name	defaultValue	defaultLanguage	indexInId	indexInParents	queryNames	isInstanciable	isStorage	isDefinition	Has Mixins	Inherits	fieldAndMixins	isHistorizable	isContributable	documentation	maxScan	storageModel	importDefaultOnly	importAutolinkedOnly	useIdForParent	evalAsJs	dontEncodeIdInUri	jsFunctionToEval	isInRefMixin	useIdForRefMixin	useParentForRefMixin	specificToCountryLanguage
+=> have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/oasis-donnees-metiers-openelec.csv
 
-=> have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
-
-Copy and transpose the column title line of your data to the "Internal field name" column (below its own title), then for each one fill columns : "Field name", "Data type" (ex. String, see available ones on the Playground) and "Mixin" (where it resides / can be grouped in).
+Copy and transpose the column title line of your data to the "Internal field name" column (below its first three lines: title, doc and defaults), then for each one fill columns : "Field name", "Data type" (ex. String, see available ones on the Playground) and "Mixin" (where it resides / can be grouped in).
 
 #### Then import both model and data
 => click on "import" (by default, imports OpenElec)
@@ -111,10 +109,16 @@ Do the previous steps over and over, rename and mutualize some fields in commonl
 - inherited fields (defined in an inherited mixin) can be overriden, but only (if semantically allowed and) in a more specific manner that would still be consistent with the overriden field. Ex. a date field can't become an int, and incompatible rules written in Description are forbidden.
 - each mixin must have the o:Displayable mixin (or inherit from it) and define (in its Description) the rule that builds its odisp:name field, which allows to display an informative title about it and is a kind of more human-readable URI.
 
+### Define indexes
+on fields that must be queriable, by setting a non-0 queryLimit column value, ex. 100.
+
 
 ## More details
 
-### (TO BE ENRICHED) More about CSV model definition :
+### CSV model definition reference:
+See **reference** in model template: open it [using OpenOffice](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.ods) or [as CSV](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.csv) and find feature name (first line), documentation (second line) and default value if any (third line).
+
+### More about CSV model definition (incomplete):
 - ID (of Resources within their Model) : built out of fields (indexInId column) ; LATER generated, or custom in Javascript
 - linking : specify linked Resource type (Data type column), then if autolinking between Resources parsed within each row is not enough, specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode) in additional Field name columns
 - Internal field name : if not provided will use Field name. Resource-typed fields don't need Internal field name because their value is filled by linking (auto, id-based...). As an exception, (Datacore or external Web) Resource URLs are accepted as value.
@@ -130,6 +134,8 @@ Do the previous steps over and over, rename and mutualize some fields in commonl
 - Documentation column : the mixin's own. Description & Precision columns are merged in the field's dcmf:documentation
 - i18n
 - jsFunctionToEval column: ex. hashCodeId (produced hashes are always the same), or also hashids.encode
+- queryLimit
+- aliasedStorageName
 
 ### (TO BE ENRICHED) More...
 - error types : missingIdFields, cantFindAncestorAmongParsedResources, ancestorHasNotAncestorMixin, ancestorHasNotDefinedAncestors, modelWasThoughtToBeMixinAndMustBeReparsed, missingSubFields, missingReferencedMixins, unknownReferencedMixin
