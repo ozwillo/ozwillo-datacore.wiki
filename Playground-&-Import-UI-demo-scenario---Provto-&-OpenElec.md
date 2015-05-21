@@ -132,7 +132,7 @@ See **reference** in model template: open it [using OpenOffice](https://data.ozw
 - Has Mixins : comma-separated values, values being mixin or model type (defined in Mixin column in another line)
 - ancestors : having the o:Ancestor_0 mixin (to be defined with list (multiple) field o:ancestors of type o:Ancestor_0) triggers this field to be filled by the list of ancestors i.e. linked Resources used to build its id (Resource-typed fields having a valid indexInId) and their own ancestors
 - Documentation column : the mixin's own. Description & Precision columns are merged in the field's dcmf:documentation
-- i18n : start the firts couple language/value without index, set the language value in defaultValue column
+- i18n : recognized dataype for field that need translations : start the first couple language/value without index. Language can be set in defaultValue column. Sample :
 
 Field name     | Data type
 -------------- | -------------
