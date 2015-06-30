@@ -127,14 +127,14 @@ Fill the indexInId column (see below) to build IDs (ex. FR/75/Paris) out of othe
 
 NB. for now that's the only way to build IDs, besides hacking the import javascript.
 
-with our exemple we can use name of Museum like id and zipcode and name of city like id.
+With our exemple we can use name of Museum like id and zipcode and name of city like id.
 
 In model cvs file:
 
 | Mixin | Field name | OLD Field name  | Data type | Precision | Description |	Internal field name | ...| indexInId |
 | ---------|------- |----------------- | ---------    | -----     | -------------- | ---------------------- | --- | -------|
 | Museum   | name   | (blank not use)  | String       | (blank not use) | name of museum | Museum name | ... | 0
-| Museum  | openhour   | (blank not use)  | String       | (blank not use) | open hour of museum | Open hour | ...| (blanck) |
+| Museum  | openhour   | (blank not use)  | String       | (blank not use) | open hour of museum | Open hour | ...| (blank) |
 | City  | zipcode   | (blank not use)  | Integer       | (blank not use) | zipcode | zip code | ... | 0 |
 | City  | name   | (blank not use)  | String       | (blank not use) | name of city | city | ... | 1 |
 
@@ -154,7 +154,7 @@ In model cvs file:
 | Mixin    | Field name | OLD Field name  | Data type | Precision |	Description |	Internal field name | ...| indexInId |
 | ---------|------- |----------------- | ---------    | -----     | -------------- | ---------------------- | --- | -------|
 | Museum   | name   | (blank not use)  | String       | (blank not use) | name of museum | Museum name | ... | 0
-| Museum  | openhour   | (blank not use)  | String       | (blank not use) | open hour of museum | Open hour | ...| (blanck) |
+| Museum  | openhour   | (blank not use)  | String       | (blank not use) | open hour of museum | Open hour | ...| (blank) |
 | City  | zipcode   | (blank not use)  | Integer       | (blank not use) | zipcode | zip code | ... | 0 |
 | City  | name   | (blank not use)  | String       | (blank not use) | name of city | city | ... | 1 |
 | Museum  | city   | (blank not use)  | City       | (blank not use) | autolink | (blank this is a link) | ... |  |
