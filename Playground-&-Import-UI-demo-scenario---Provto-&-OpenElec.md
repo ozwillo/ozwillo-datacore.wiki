@@ -63,7 +63,7 @@ Both phases consist in (almost) all of the following substeps.
 ### Phase 1 vs Phase 2
 Both phases are about defining models for your data and importing both, but each has a different purpose.
 - first, in Phase 1 you define trivial (obvious, with the same name and fields) models around your data. Its purpose is to focus on what you know best: your business, and translate it to Datacore.
-- secondly, in Phase 2 you reconcile those trivial models with already existing Datacore models, in a series of refactoring (renaming, refining) steps that each brings your models closer to those that already exist, for each model successively.
+- secondly, in Phase 2 you reconcile those trivial models with already existing Datacore models, in a series of refactoring (renaming and / or inheriting, refining) steps that each brings your models closer to those that already exist, for each model successively.
 
 ### define models around it (Phase 1 only)
 Then, define the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
@@ -95,9 +95,9 @@ NB. for now that's the only way to build IDs, besides hacking the import javascr
 ### Define Resource linking
 There are two ways : autolinking and ID-based linking.
 
-In each line, Datacore autolinks Resources together(fills their Resource-typed fields with URIs) if there is a single candidate concrete type for the link type (Resource-typed field).
+In each data line, Datacore autolinks Resources together(fills their Resource-typed fields with URIs) if there is a single candidate concrete type for the link type (Resource-typed field).
 
-Otherwise (ex. geo_City:parent being of type o:Ancestor_0 which is shared by geo:Department_0, geo:Region_0, geo:Country_0 types), you must specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode) in additional Field name columns.
+Otherwise (ex. geo_City:parent being of type o:Ancestor_0 which is shared by geo:Department_0, geo:Region_0, geo:Country_0 types), you must specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode and elec_Elector_0:movedFromCity.elec_City_0:INSEECode) in additional Field name columns.
 
 ### From there, refine models iteratively (Phase 2)
 Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), define or refine prefixes for each Field name (ex. geo_City:name or geoi:name) and Mixin (ex. geo:City or geoi:City), try to import more data...
