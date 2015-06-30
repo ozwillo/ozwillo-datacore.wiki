@@ -90,7 +90,7 @@ Group each data in "Mixin" (first column of cvs template)  by ememple a database
 
 | Museum name | Open hour | zip code  | city |
 | ----------- |------ | -------- | ----  |
-| Museu of london | 8h-18h  | 12345 | London |
+| Museum of london | 8h-18h  | 12345 | London |
 
 here we can group zip code and city in city  and Museum name and Open hour in Museum.
 In cvs FILE:
