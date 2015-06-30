@@ -38,12 +38,23 @@ auth : same as Portal
 
 
 ## Datacore Import UI
+
+#### Tuto : try import OpenElec data
+=> click on "import" (by default, imports OpenElec)
+
+At the bottom, there is a Datacore playground where imported resources can be browsed.
+
+=> click on "go" for GET /dc/type/elec:Elector_0 : here are all Electors ; then find one whose "elec_Elector:street" is "...30" and click on ":" : here are all people living in the same street ; have a look at their name : they belong to the same family, actually in the same house !
+
+Above, it displays : parsed CSV, built Resources or their parsing errors (missingIdFields...) or warnings if any, POSTed Resources or their Datacore errors. This is displayed for Data Resources, or if models are broken for Model Resources.
+
+### It all starts with (your) data
+
 To add your data, you have to define models (or map to them)
 
 => you can do both using Import UI !
 https://data.ozwillo-dev.eu/dc-ui/import/index.html
 
-### It all starts with (your) data
 It all starts with a flat export of all your Data, containing your leaf, core business data (ex. Elector), but also classfying, colder data (ex. Electoral List). Think of it as a view on ALL of your data.
 
 => have a look at OpenElec sample data https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/electeur_v26010_sample.csv
@@ -68,20 +79,44 @@ Both phases are about defining models for your data and importing both, but each
 ### define models around it (Phase 1 only)
 Then, define the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
 
-Download and open the model template [using OpenOffice](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.ods) or [as CSV](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.csv) and save it in a new file. For now, don't change this file's first three lines (title, doc and defaults) and start working below.
+Download and open the model template [using OpenOffice](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.ods) or [as CSV](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.csv) and save it in a new file. For now, don't change this file's first three lines (title, documentation and defaults) and start working below.
 
 => have a look at OpenElec trivial models https://data.ozwillo-dev.eu/dc-ui/import/samples/openelec/oasis-donnees-metiers-openelec.csv
 
-Copy and transpose the column title line of your data to the "Internal field name" column (below its first three lines: title, doc and defaults), then for each one fill columns : "Field name", "Data type" (ex. String, see available ones on the Playground) and "Mixin" (where it resides / can be grouped in).
+Copy and transpose the column title line of your data to the "Internal field name" column (below its first three lines: title, documentation and defaults), then for each one fill columns : "Field name", "Data type" (ex. String, see available ones on the Playground) and "Mixin" (where it resides / can be grouped in).
+
+
+Group each data in "Mixin" (first column of cvs template)  by ememple a database : 
+
+| Museum name | Open hour | zip code  | city |
+| ----------- |------ | -------- | ----  |
+| Museu of london | 8h-18h  | 12345 | London |
+
+here we can group zip code and city in city  and Museum name and Open hour in Museum.
+In cvs FILE:
+
+| Mixin    | Field name | OLD Field name  | Data type | Precision |	Description |	Internal field name |
+| ---------|------- |----------------- | ---------    | -----     | -------------- | ---------------------- |
+| Museum   | name   | (blank not use)  | String       | (blank not use) | name of museum | Museum name |
+| Museum  | openhour   | (blank not use)  | String       | (blank not use) | open hour of museum | Open hour |
+| City  | zipcode   | (blank not use)  | Integer       | (blank not use) | zipcode | zip code |
+| City  | name   | (blank not use)  | String       | (blank not use) | name of city | city |
+
+Don't try to link data imediately or to make id , proceed step by step.
+ 
 
 #### Then import both model and data
+
+In this step you must get error this is ordinary we will fix them later.
+
+=> select the your model file.
+=> select the your data file.
 => click on "import" (by default, imports OpenElec)
 
 At the bottom, there is a Datacore playground where imported resources can be browsed.
-
-=> click on "go" for GET /dc/type/elec:Elector_0 : here are all Electors ; then find one whose "elec_Elector:street" is "...30" and click on ":" : here are all people living in the same street ; have a look at their name : they belong to the same family, actually in the same house !
-
 Above, it displays : parsed CSV, built Resources or their parsing errors (missingIdFields...) or warnings if any, POSTed Resources or their Datacore errors. This is displayed for Data Resources, or if models are broken for Model Resources.
+
+Now, normaly you have lot of error(by exemple id not define) , this is not a problem we will fix all.
 
 ### Define Resource IDs building
 To be created, a Resource needs a well unique URI, that is http://data.oasis-eu.org/dc/type/TYPE/ID , where TYPE is its concrete model type. So you need to define in model import configuration how IDs are built for each Resource type.
@@ -92,12 +127,38 @@ Fill the indexInId column (see below) to build IDs (ex. FR/75/Paris) out of othe
 
 NB. for now that's the only way to build IDs, besides hacking the import javascript.
 
+with our exemple we can use name of Museum like id and zipcode and name of city like id.
+
+In model cvs file:
+
+| Mixin | Field name | OLD Field name  | Data type | Precision | Description |	Internal field name | ...| indexInId |
+| ---------|------- |----------------- | ---------    | -----     | -------------- | ---------------------- | --- | -------|
+| Museum   | name   | (blank not use)  | String       | (blank not use) | name of museum | Museum name | ... | 0
+| Museum  | openhour   | (blank not use)  | String       | (blank not use) | open hour of museum | Open hour | ...| (blanck) |
+| City  | zipcode   | (blank not use)  | Integer       | (blank not use) | zipcode | zip code | ... | 0 |
+| City  | name   | (blank not use)  | String       | (blank not use) | name of city | city | ... | 1 |
+
+Now we can link city and museum
+
 ### Define Resource linking
 There are two ways : autolinking and ID-based linking.
 
 In each data line, Datacore autolinks Resources together(fills their Resource-typed fields with URIs) if there is a single candidate concrete type for the link type (Resource-typed field).
 
 Otherwise (ex. geo_City:parent being of type o:Ancestor_0 which is shared by geo:Department_0, geo:Region_0, geo:Country_0 types), you must specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode and elec_Elector_0:movedFromCity.elec_City_0:INSEECode) in additional Field name columns.
+
+
+Now, for our exemple we can autolink city and musuem.
+In model cvs file:
+
+| Mixin    | Field name | OLD Field name  | Data type | Precision |	Description |	Internal field name | ...| indexInId |
+| ---------|------- |----------------- | ---------    | -----     | -------------- | ---------------------- | --- | -------|
+| Museum   | name   | (blank not use)  | String       | (blank not use) | name of museum | Museum name | ... | 0
+| Museum  | openhour   | (blank not use)  | String       | (blank not use) | open hour of museum | Open hour | ...| (blanck) |
+| City  | zipcode   | (blank not use)  | Integer       | (blank not use) | zipcode | zip code | ... | 0 |
+| City  | name   | (blank not use)  | String       | (blank not use) | name of city | city | ... | 1 |
+| Museum  | city   | (blank not use)  | City       | (blank not use) | autolink | (blank this is a link) | ... |  |
+
 
 ### From there, refine models iteratively (Phase 2)
 Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), define or refine prefixes for each Field name (ex. geo_City:name or geoi:name) and Mixin (ex. geo:City or geoi:City), try to import more data...
