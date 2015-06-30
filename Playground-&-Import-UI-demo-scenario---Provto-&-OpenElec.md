@@ -92,7 +92,7 @@ Group each data in "Mixin" (first column of cvs template)  by ememple a database
 | ----------- |------ | -------- | ----  |
 | Museum of london | 8h-18h  | 12345 | London |
 
-here we can group zip code and city in city  and Museum name and Open hour in Museum.
+Here we can group zip code and city in City  and Museum name and Open hour in Museum.
 In cvs FILE:
 
 | Mixin    | Field name | OLD Field name  | Data type | Precision |	Description |	Internal field name |
@@ -116,7 +116,7 @@ In this step you must get error this is ordinary we will fix them later.
 At the bottom, there is a Datacore playground where imported resources can be browsed.
 Above, it displays : parsed CSV, built Resources or their parsing errors (missingIdFields...) or warnings if any, POSTed Resources or their Datacore errors. This is displayed for Data Resources, or if models are broken for Model Resources.
 
-Now, normaly you have lot of error(by exemple id not define) , this is not a problem we will fix all.
+Now, normaly you have lot of error(by exemple id not define) , this is not a problem, we will fix all.
 
 ### Define Resource IDs building
 To be created, a Resource needs a well unique URI, that is http://data.oasis-eu.org/dc/type/TYPE/ID , where TYPE is its concrete model type. So you need to define in model import configuration how IDs are built for each Resource type.
@@ -138,7 +138,7 @@ In model cvs file:
 | City  | zipcode   | (blank not use)  | Integer       | (blank not use) | zipcode | zip code | ... | 0 |
 | City  | name   | (blank not use)  | String       | (blank not use) | name of city | city | ... | 1 |
 
-Now we can link city and museum
+Now we can link city and museum.
 
 ### Define Resource linking
 There are two ways : autolinking and ID-based linking.
@@ -148,7 +148,7 @@ In each data line, Datacore autolinks Resources together(fills their Resource-ty
 Otherwise (ex. geo_City:parent being of type o:Ancestor_0 which is shared by geo:Department_0, geo:Region_0, geo:Country_0 types), you must specify linked Resource ID fields using dotted path (ex. elec_Elector_0:birthCity.elec_City_0:INSEECode and elec_Elector_0:movedFromCity.elec_City_0:INSEECode) in additional Field name columns.
 
 
-Now, for our exemple we can autolink city and musuem.
+Now, in our sample we can autolink city and musuem.
 In model cvs file:
 
 | Mixin    | Field name | OLD Field name  | Data type | Precision |	Description |	Internal field name | ...| indexInId |
