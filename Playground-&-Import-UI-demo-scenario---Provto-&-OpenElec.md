@@ -73,11 +73,11 @@ Both phases consist in (almost) all of the following substeps.
 
 ### Phase 1 vs Phase 2
 Both phases are about defining models for your data and importing both, but each has a different purpose.
-- first, in Phase 1 you define trivial (obvious, with the same name and fields) models around your data. Its purpose is to focus on what you know best: your business, and translate it to Datacore.
-- secondly, in Phase 2 you reconcile those trivial models with already existing Datacore models, in a series of refactoring (renaming and / or inheriting, refining) steps that each brings your models closer to those that already exist, for each model successively.
+- first, in Phase 1 you define **from scratch** trivial (obvious, with the same name and fields) models around your data. Its purpose is to focus on what you know best: your business, and translate it to Datacore.
+- secondly, in Phase 2 you **reconcile** those trivial models **with already existing Datacore models**, in a series of refactoring (renaming and / or inheriting, refining) steps that each brings your models closer to those that already exist, for each model successively.
 
-### define models around it (Phase 1 only)
-Then, define the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
+### Phase 1 - define models from scratch around your data
+In Phase 1, you define **from scratch** the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
 
 Download and open the model template [using OpenOffice](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.ods) or [as CSV](https://data.ozwillo-dev.eu/dc-ui/import/samples/model_template.csv) and save it in a new file. For now, don't change this file's first three lines (title, documentation and defaults) and start working below.
 
@@ -105,7 +105,7 @@ In cvs FILE:
 Don't try to link data imediately or to make id , proceed step by step.
  
 
-#### Then import both model and data
+### Then import both model and data
 
 In this step you must get error this is ordinary we will fix them later.
 
@@ -160,18 +160,29 @@ In model cvs file:
 | Museum  | city   | (blank not use)  | City       | (blank not use) | autolink | (blank this is a link) | ... |  |
 
 
-### From there, refine models iteratively (Phase 2)
-Do the previous steps over and over, rename and mutualize some fields in commonly inherited mixins, add features (see below), define or refine prefixes for each Field name (ex. geo_City:name or geoi:name) and Mixin (ex. geo:City or geoi:City), try to import more data...
+### Phase 2 - reconcile your models with existing ones
+Once Phase 1 is done, in Phase 2, you reconcile your models with existing ones, and make them follow required rules and best practices. This is done by changing and refining your models iteratively.
 
-### Rules to be followed (Phase 2)
-- each mixin must have its own prefix, which must be concise, lower case, alphanumeric only (no dot, underscore...), and be an acronym in English that means something that anybody can understand. The mixin suffix must be the best possible business-specific name, in the most appropriate language, and has not to be unique. The mixin name ends by an underscore followed by the model major version. Ex. geoci:City_0
-- each field name is unique (save if it is inherited / overriden) and reuses its model's prefix. Ex. geoci:name.
-- each field must describe what is allowed, the rules that decide it (for now written in human language), and provide one or two examples.
-- inherited fields (defined in an inherited mixin) can be overriden, but only (if semantically allowed and) in a more specific manner that would still be consistent with the overriden field. Ex. a date field can't become an int, and incompatible rules written in Description are forbidden.
-- each mixin must have the o:Displayable mixin (or inherit from it) and define (in its Description) the rule that builds its odisp:name field, which allows to display an informative title about it and is a kind of more human-readable URI.
+In short, at the end, for instance your locationCity field must not be the string "Paris", but the linked Resource "http://data.ozwillo.com/dc/type/geocifr:Commune_0/FR/FR-75/Paris". And if you have defined a "City" Model in Phase 1, it must be replaced by "geoci:City_0" (or by its country-specific version ex. "geocifr:Commune_0" ; or keep a business specific version mybusiness:City_0 but let it inherit from said "geoci:City_0" or "geocifr:Commune_0", see below).
+
+To achieve that, the main method is to replace your Models and fields with corresponding existing ones, or (for instance if your Models have more fields than existing ones) let your Models inherit (by setting their Has Mixins column) from existing ones and only keep non existing fields. Additionally, just as your inheriting Model becomes an alias for the inherited existing one in this last case, you can keep your fields even if they already exist at the condition that you store them in existing fields (by setting their aliasedStorageNames column).
+
+Note that replacing Models and fields is done by replacing their lines in your Model CSV by the corresponding lines taken from the Master Model CSV (ask Bruno for it), and replacing references to them in other lines (ex. replacing Resource types in Data Type column).
+
+Here are some more techniques allowing to refine your Models:
+- rename and mutualize some fields in commonly inherited mixins
+- define or refine / change prefixes for each Field name (ex. geo_City:name or geoi:name) and Mixin (ex. geo:City or geoi:City)
+- do previous steps over and over, add features (see below), try to import more data...
+
+### Rules & best practices to be followed (Phase 2)
+- **each mixin must have its own prefix**, which must be concise, lower case, alphanumeric only (no dot, underscore...), and be an acronym in English that means something that anybody can understand. The mixin suffix must be the best possible business-specific name, in the most appropriate language, and has not to be unique. The mixin name ends by an underscore followed by the model major version. Ex. geoci:City_0
+- each **field name** is unique (save if it is inherited / overriden) and reuses its model's prefix. Ex. geoci:name.
+- each **field** must describe what is allowed, the rules that decide it (for now written in human language), and provide one or two examples in the Description column.
+- **inherited fields** (defined in an inherited mixin) can be overriden, but only (if semantically allowed and) in a more specific manner that would still be consistent with the overriden field. Ex. a date field can't become an int, and incompatible rules written in Description are forbidden.
+- each mixin must have the **odisp:Displayable** mixin (or inherit from it) and define (in its Description) the rule that builds its odisp:name field, which allows to display an informative title about it and is a kind of more human-readable URI.
 
 ### Define indexes
-on fields that must be queriable, by setting a non-0 queryLimit column value, ex. 100.
+on fields that must be queriable, by setting a non-0 queryLimit column value, ex. 100. Then check that the index is used by queries on thie field by writing such a query, clicking on the '?' button in the Playground and checking that the debug JSON output is like { debug: { queryExplain: { cursor: BtreeCursor _YOUR_FIELD_NAME_1 ...
 
 
 ## More details
@@ -205,9 +216,10 @@ nace:label.0   | map
 nace:label.0.l | String
 nace:label.0.v | String
 
-- jsFunctionToEval column: ex. hashCodeId (produced hashes are always the same), or also hashids.encode
-- queryLimit
-- aliasedStorageName
+- jsFunctionToEval column: ex. hashCodeId (produced hashes are always the same ; or also hashids.encode), generateUuid (to be used with queryBeforeCreate)
+- queryLimit: set to more than 0 ex. 100 to define an index on this field
+- aliasedStorageNames: comma-separated list of existing inherited fields to store this field in
+- queryBeforeCreate: set to true to allow generateUuid as jsFunctionToEval
 
 ### (TO BE ENRICHED) More...
 - error types : missingIdFields, cantFindAncestorAmongParsedResources, ancestorHasNotAncestorMixin, ancestorHasNotDefinedAncestors, modelWasThoughtToBeMixinAndMustBeReparsed, missingSubFields, missingReferencedMixins, unknownReferencedMixin
