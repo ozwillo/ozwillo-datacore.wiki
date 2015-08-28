@@ -71,10 +71,11 @@ It all starts with a flat export of all your Data, containing your leaf, core bu
 
 Both phases consist in (almost) all of the following substeps.
 
-### Phase 1 vs Phase 2
-Both phases are about defining models for your data and importing both, but each has a different purpose.
-- first, in Phase 1 you define **from scratch** trivial (obvious, with the same name and fields) models around your data. Its purpose is to focus on what you know best: your business, and translate it to Datacore.
-- secondly, in Phase 2 you **reconcile** those trivial models **with already existing Datacore models**, in a series of refactoring (renaming and / or inheriting, refining) steps that each brings your models closer to those that already exist, for each model successively.
+### Phase overview
+All phases are about defining models for your data and importing both, but each has a different purpose.
+- first, in Phase 1 you define **from scratch** trivial (obvious, with the same name and fields) models around your data. Its purpose is to focus on what you know best: your business, and translate it to Datacore. The outcome is imported but unlinked, siloed sample data.
+- secondly, in Phase 2 you **reconcile** those trivial models **with already existing Datacore models**, in a series of refactoring (renaming and / or inheriting, refining) steps that each brings your models closer to those that already exist, for each model successively. The outcome is linked sample data.
+- finally, in Phase 3, you properly **publish** your models and data, in a dedicated versioned project that clients access from the corresponding (unversioned) facade project in read/write and from oasis.main in readonly. The outcome is linked, complete, optimized, available to consumers, evolution-proof data.
 
 ### Phase 1 - define models from scratch around your data
 In Phase 1, you define **from scratch** the trivial models for it, by grouping fields about the same stuff together (i.e. methodology step 1).
@@ -181,8 +182,13 @@ Here are some more techniques allowing to refine your Models:
 - **inherited fields** (defined in an inherited mixin) can be overriden, but only (if semantically allowed and) in a more specific manner that would still be consistent with the overriden field. Ex. a date field can't become an int, and incompatible rules written in Description are forbidden.
 - each mixin must have the **odisp:Displayable** mixin (or inherit from it) and define (in its Description) the rule that builds its odisp:name field, which allows to display an informative title about it and is a kind of more human-readable URI.
 
-### Define indexes
+### Phase 3 - ask for dedicated project(s) and fill them
+- finally, in Phase 3, you properly **publish** your models and data, in a dedicated versioned project that clients access from the corresponding (unversioned) facade project in read/write and from oasis.main in readonly. The outcome is linked, complete, optimized, available to consumers, evolution-proof data.
+
+### Phase 3 - Define indexes
 on fields that must be queriable, by setting a non-0 queryLimit column value, ex. 100. Then check that the index is used by queries on thie field by writing such a query, clicking on the '?' button in the Playground and checking that the debug JSON output is like { debug: { queryExplain: { cursor: BtreeCursor _YOUR_FIELD_NAME_1 ...
+
+### Phase 3 - Freeze, publish model & data
 
 
 ## More details
