@@ -168,7 +168,9 @@ In short, at the end, for instance your locationCity field must not be the strin
 
 To achieve that, the main method is to replace your Models and fields with corresponding existing ones, or (for instance if your Models have more fields than existing ones) let your Models inherit (by setting their Has Mixins column) from existing ones and only keep non existing fields. Additionally, just as your inheriting Model becomes an alias for the inherited existing one in this last case, you can keep your fields even if they already exist at the condition that you store them in existing fields (by setting their aliasedStorageNames column).
 
-Note that replacing Models and fields is done by replacing their lines in your Model CSV by the corresponding lines taken from the Master Model CSV (ask Bruno for it), and replacing references to them in other lines (ex. replacing Resource types in Data Type column).
+Replacing Models and fields is done by replacing their lines in your Model CSV by the corresponding lines taken from the Master Model CSV (ask Bruno for it), and replacing references to them in other lines (ex. replacing Resource types in Data Type column).
+
+Matter of factly, this is done by first creating a new version of the Master Model CSV (download it from the Import UI and add "_yourproject" at the end of its name), copying/pasting your lines ad the end of it, and then replacing their references to existing Models and fields (ex. replacing Resource types in Data Type column). Or you can also do it, on the opposite, by replacing Models and fields lines in your Model CSV by the corresponding lines taken from said Master Model CSV and then replacing references to it in other lines, but you still will have to create said new version of the Master Model CSV at the end.
 
 Here are some more techniques allowing to refine your Models:
 - rename and mutualize some fields in commonly inherited mixins
