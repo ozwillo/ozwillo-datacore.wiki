@@ -1,5 +1,5 @@
 Ozwillo is an App Store, so its **actors** are, in the words of the OAuth2 authentication standard it uses :
-- the **resource owner**, i.e. commonly the user or (users belonging to) its organization. However, when the user is unkown, such as when importing an existing database in batch mode, it can be system accounts for ex. the application itself i.e. its developer, or its instance i.e. the buyer, or the IT service provider that has installed it if any. Such system accounts use **refresh tokens** to get authenticated.
+- the **resource owner**, i.e. commonly the user (identified in the token by its **sub**) or (users belonging to) its organization (identified in the token by **sub_groups**). However, when the user is unkown, such as when importing an existing database in batch mode, it can be system accounts for ex. the application itself i.e. its developer, or its instance i.e. the buyer, or the IT service provider that has installed it if any. Such system accounts use **refresh tokens** to get authenticated.
 - the **resource**, i.e. Datacore data resources
 - the **client**, i.e. the application instance that has authenticated the user and has consecutively received an **access token** with **scopes** that the user has granted to it, ex. email, address, datacore, datacore_organization.
 
