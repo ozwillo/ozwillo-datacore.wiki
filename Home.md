@@ -1,6 +1,7 @@
 ## For Datacore consumers
 * [Datacore Quickstart](https://github.com/pole-numerique/oasis-datacore) (README)
 * [[Playground & Import UI demo scenario - Provto & OpenElec]]
+* [[Permissions, rights and governance]]
 * [[Tutorial - City & Country]]
 * [[References and Samples]] - Citizen Kin, Investment Promotion...
 * [Business Configuration](https://github.com/pole-numerique/oasis-datacore) (README) - Define your own business Models
