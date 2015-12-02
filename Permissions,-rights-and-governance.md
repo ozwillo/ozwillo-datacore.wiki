@@ -6,7 +6,7 @@ Ozwillo is an App Store, so its **actors** are, in the words of the OAuth2 authe
 - the **client**, i.e. the application instance that has authenticated the user and has consecutively received an **access token** with **scopes** that the user has granted to it, ex. email, address, datacore, datacore_organization.
 
 
-## Resouorce ownership defaults to its creator
+## Resource ownership defaults to its creator
 (unless creator is not author, in which case the author should be allowed to claim rights)
 
 According to those types of Ozwillo actors, the regular, most common way Ozwillo works is that **users create data resources and own them**, meaning that they have full rights over them, **while business domain owners (often application developers) usually still keep admin rights** over any data created in the business domain that they have designed, i.e. any data of this business domain's projects and models (which models are, in turn, data resources owned by said business domain owners).
