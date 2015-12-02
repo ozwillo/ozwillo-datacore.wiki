@@ -6,10 +6,10 @@ Ozwillo is an App Store, so its **actors** are, in the words of the OAuth2 authe
 - the **client**, i.e. the application instance that has authenticated the user and has consecutively received an **access token** with **scopes** that the user has granted to it, ex. email, address, datacore, datacore_organization.
 
 
-## Ownership defaults to creator
+## Resouorce ownership defaults to its creator
 (unless creator is not author, in which case the author should be allowed to claim rights)
 
-According to that, the regular, most common way Ozwillo works is that **users create data resources and own them**, meaning that they have full rights over them, **while business domain owners (often application developers) usually still keep admin rights** over any data created in the business domain that they have designed, i.e. any data of this business domain's projects and models (which models are, in turn, data resources owned by said business domain owners).
+According to those types of Ozwillo actors, the regular, most common way Ozwillo works is that **users create data resources and own them**, meaning that they have full rights over them, **while business domain owners (often application developers) usually still keep admin rights** over any data created in the business domain that they have designed, i.e. any data of this business domain's projects and models (which models are, in turn, data resources owned by said business domain owners).
 
 **New applications** developed for Ozwillo can and should be developed along this scheme right away.
 
@@ -18,5 +18,5 @@ According to that, the regular, most common way Ozwillo works is that **users cr
 **Why should users own data they contribute, rather than ex. the application ?** because otherwise, users won't be able to use another application to manage said data, meaning that 1. Ozwillo won't be able to achieve its mission of fostering **emergence of new use cases** (i.e. new applications by different developers) of existing data, and 2. users won't be able to use Ozwillo-developed **tooling to manage their data** - that is for now use the Datacore Playground and later compare, merge, check and ensure quality. In other words, Ozwillo Datacore would become a mere application database (like an SQL database) rather than a **collaborative** data management platform (like a document or content management solution), and applications would become data **silos** that it would be very hard to get out of later.
 
 
-## Example : organizations updated by users through the Portal
+## Ownership beyond Resource creator example : organizations updated the Portal
 
