@@ -1,5 +1,5 @@
 ## Concepts
-The Rights API (see also its Swagger online doc UI) allows to set ACLs (Access Control List) on each Resource.
+The Rights API (see also its Swagger online doc UI in the Playground) allows to set ACLs (Access Control List) on each Resource.
 
 Those ACLs may contain u_[username] or groups defined in Kernel using User Directory or Social API or (DEV MODE ONLY) mock auth conf.
 
