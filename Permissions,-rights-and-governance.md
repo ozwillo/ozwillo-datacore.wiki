@@ -27,7 +27,7 @@ Here's how organization rights work with the Portal :
 * anybody can CREATE an org (as configured in /dc/type/dcmp:Project_0/org_1 by dcmp:securityDefaults.dcms:isAuthentifiedCreatable : true)
 * but when created, its ownership is auto given to the creator, who is the only one that can modify it (except members of the Ozwillo Datacore org Admins in My Network)
 * so the Portal uses a system account to modify it and give its ownership also to the Kernel organization that corresponds to this Datacore organization
-* concretely, AtolCD Kernel admins has created a refresh token for this Portal system account, so the Portal system account can use it to log in i.e. get an access token that will have the rights to GET and PUT this dc org's rights using the Datacore Rights API (have a look at it in the Playground at ex. https://data.ozwillo.com/dc-ui/index.html#!/r/replaceRightsOnResource_put_2 )
+* concretely, AtolCD Kernel admins has created a refresh token for this Portal system account, so the Portal system account can use it to log in i.e. get an access token that will have the rights to GET and PUT this dc org's rights using the Datacore Rights API (have a look at it in the Playground at ex. https://data.ozwillo.com/dc-ui/index.html#!/r/replaceRightsOnResource_put_2 and at details in [[How to use Rights API and setup permissions]])
 * and then all members of the Kernel org can modify / update their Datacore org
 
 The same process can be used to configure any other right policy (give rights to your organization's IT admin...).
