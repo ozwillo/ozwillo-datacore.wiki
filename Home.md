@@ -1,15 +1,15 @@
 ## For Datacore consumers
 * [Datacore Quickstart](https://github.com/pole-numerique/oasis-datacore) (README)
-* [[Playground & Import UI demo scenario - Provto & OpenElec]]
-* [[Permissions, rights and governance]]
+* [[Playground & Import UI demo scenario - Provto & OpenElec]] (for model designers)
+* [[Permissions, rights and governance]] (for app developers)
 * [[Tutorial - City & Country]]
-* [[References and Samples]] - Citizen Kin, Investment Promotion...
+* [[References and Samples]] - Citizen Kin, Investment Promotion... (not up-to-date)
 * [Business Configuration](https://github.com/pole-numerique/oasis-datacore) (README) - Define your own business Models
 * [Client Use](https://github.com/pole-numerique/oasis-datacore) (README) - use it from your own business application
-* [[Troubleshooting FAQ]]
-* [[Model and Features FAQ]]
+* [[Troubleshooting FAQ]] (first read FAQ in Playground)
+* [[Model and Features FAQ]] (first read FAQ in Playground)
 * [[A pragmatic Semantic Web Approach]]
-* [Naming rules](https://github.com/pole-numerique/oasis-datacore/wiki/Naming-rules)
+* [Naming rules](https://github.com/ozwillo/ozwillo-datacore/wiki/Naming-rules)
 
 ## For Datacore developers
 * [[MongoDB Quickstart]]
