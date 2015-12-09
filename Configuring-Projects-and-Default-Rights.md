@@ -10,8 +10,12 @@ To **create** a data Project using the Playground (ex. myproject_0), the easiest
 - click in the Playground URL bar and type CTRL-Z, so the URL reverts to ``/dc/type/dcmp:Project_0`` again
 - remove the "o:version" line in the Project Resource (required for creating a new project)
 - replace all occurrences in the Project Resource of the name (versioned ex. poi_0, unversioned ex. poi) and major version (ex. 0) of the project by the new ones (ex. resp. myproject_0, myproject, 0)
-- do other changes in the Project Resource as wished (see tips below)
-- click on POST
+- do other changes in the Project Resource as wished. For that, see next part: visible projects, rights including notably replacing resourceOwners (usually by the id of a dedicated Portal organization named ex. Ozwillo Datacore poi Admins, that can be retrieved in the browser by enabling its debug mode ex. Firebug in Firefox and looking in the POST response) ; and usually: check that dcmp:frozenModelNames and dcmp:allowedModelPrefixes (and dcmp:forkedUris) are empty and that dcmp:modelLevelSecurityEnabled is false.
+- click on POST to create it
+
+And it's then advised to:
+- add its URI to the oasis.main project's visible projects, then save the oasis.sandbox so that it's own visible projects are recomputed (both using the Playground's edit/POST button)
+- notify its resourceOwners of its creation by email
 
 To **update** a data Project using the Playground, it's the same, only that obviously that's the Project to be updated that has to be selected and that the name has not to be replaced, and more importantly in the Project Resource the current "o:version" line must not be removed.
 
@@ -21,7 +25,7 @@ Here's what matters in a Project Resource / Project configuration (see also in t
 - its visible Projects (dcmp:localVisibleProjects). Put there (URIs of) all Projects containing data (& models) that is directly referred to from this Project but not in it. NB. don't mind the dcmp:visibleProjectNames field because it is computed.
 - dcmp:forkedUris. Put there URIs of visible models that you want to fork in this project (i.e. have your own editable copy of it, such as to draft evolutions of it), by then doing GET, edit and POST on each of them.
 - generic governance policies : dcmp:frozenModelNames (a list of frozen model names or "*"), dcmp:allowedModelPrefixes.
-- its default rights policy : mainly dcmp:modelLevelSecurityEnabled (keep it to false in order to use dcmp:securityDefaults, unless different rights policies have to be set up on each Model of the same Project) and dcmp:securityDefaults (see examples below). There also are dcmp:securityConstraints, dcmp:visibleSecurityConstraints (should not be modified unless for facade projects).
+- its default rights policy : mainly dcmp:modelLevelSecurityEnabled (keep it to false in order to use dcmp:securityDefaults, unless different rights policies have to be set up on each Model of the same Project in its dcmo:security) and dcmp:securityDefaults (see examples below), whose dcmp:resourceOwners are the project's admins. There also are dcmp:securityConstraints, dcmp:visibleSecurityConstraints (should not be modified unless for facade projects).
 
 ## Examples of common default (Rights) setups
 In short, data permissions are default permissions (which are configured on its Project's dcmp:securityDefaults, unless dcmp:modelLevelSecurityEnabled, in which case on its Model's dcmo:security which has the same format), plus Resource-level permissions (visible in the "ownedEntities" field of the output of queries in debug mode, i.e. using the "?" button in the Playground).
@@ -29,7 +33,7 @@ In short, data permissions are default permissions (which are configured on its 
 Here are some examples of Project's dcmp:securityDefaults configuration to start from. They can also be applied at a single's Model own dcmo:security.
 
 ### Import-only public data project
-Mainly, it's readable by all (dcmp:authentifiedReadable:true) but not writable by anybody except project admins (dcmp:authentifiedCreatable/Writable:false).
+Mainly, it's readable by all (dcmp:authentifiedReadable:true) but not writable by anybody (dcmp:authentifiedCreatable/Writable:false) except project admins i.e. default resourceOwners.
 (NB. import-only private data would not make sense)
 
 Example : geo_1 (and its façade project geo).
