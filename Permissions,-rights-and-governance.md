@@ -1,3 +1,5 @@
+This document targets app developers.
+
 ## Ozwillo & Datacore Actors
 
 Ozwillo is an App Store, so its **actors** are, in the words of the OAuth2 authentication standard it uses :
@@ -31,3 +33,5 @@ Here's how organization rights work with the Portal :
 The same process can be used to configure any other right policy (give rights to your organization's IT admin...).
 
 So in a few words, you have to talk to AtolCD Kernel admins (and Ozwillo admins) in order to get such a refresh token (and maybe for another, dedicated account) if you want other people to update the data than the original creator.
+
+
