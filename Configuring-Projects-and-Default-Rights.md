@@ -1,4 +1,4 @@
-## Creating or updating a data Project
+## Creating or updating a Project
 Creating a new data Project has to be done by an admin of the metamodel Project (oasis.meta). Updating it as well, unless the Project Resource's rights have been setup differently using the Rights API.
 
 First, it's advised to have a dedicated Portal organization (named ex. Ozwillo Datacore poi Admins) that will give admin rights over this Project's Resources. If there's none yet, create one in the Portal and invite there app developers and app admins. Then retrieve its id, ex. by enabling your browser's debug mode ex. Firebug in Firefox and looking in the POST response.
