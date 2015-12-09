@@ -1,8 +1,9 @@
 ## For Datacore consumers
-The best Datacore quickstart & documentation is its live Playground UI, available at ``data.ozwillo.com`` from http://doc.ozwillo.com for the default Datacore or at ``localhost:8080`` on your own local deployment.
+The best Datacore quickstart & documentation is its live Playground UI, available at ``data.ozwillo.com`` from http://doc.ozwillo.com for the default Datacore, or at ``localhost:8080`` on your own local deployment.
 * [Datacore Intro](https://github.com/ozwillo/ozwillo-datacore) (README)
 * [[Playground & Import UI demo scenario - Provto & OpenElec]] (for model designers)
 * [[Permissions, rights and governance]] (for app developers)
+* [[Configuring Projects and Default Rights]]
 * [[How to use Rights API and setup permissions]] (for app developers)
 * [[Tutorial - City & Country]] (slightly obsolete, rather read and use the Playground)
 * [[References and Samples]] - Citizen Kin, Investment Promotion... (not up-to-date)
