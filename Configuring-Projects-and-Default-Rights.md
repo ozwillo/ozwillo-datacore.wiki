@@ -1,7 +1,7 @@
 ## Creating or updating a data Project
 Creating a new data Project has to be done by an admin of the metamodel Project (osais.meta). Updating it as well, unless the Project Resource's rights have been setup differently using the Rights API.
 
-First, it's advised to have a dedicated Portal organization (named ex. Ozwillo Datacore poi Admins) that will give admin rights over this Project's Resources. If there's none yet, create one and invite there app developers and app admins. Then retrieve its id, ex. browser by enabling your browser's debug mode ex. Firebug in Firefox and looking in the POST response.
+First, it's advised to have a dedicated Portal organization (named ex. Ozwillo Datacore poi Admins) that will give admin rights over this Project's Resources. If there's none yet, create one in the Portal and invite there app developers and app admins. Then retrieve its id, ex. by enabling your browser's debug mode ex. Firebug in Firefox and looking in the POST response.
 
 Then, to **create** a data Project using the Playground (ex. myproject_0), the easiest way is to copy an existing one whose governance policy (configuration & default rights) is the closest to the wished one (see examples in next part) using the Datacore Playground:
 - select the Project to be copied in the top project dropdown. The Projet Portal is then displayed in the Playground.
