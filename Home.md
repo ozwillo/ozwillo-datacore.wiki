@@ -9,7 +9,7 @@
 * [[Troubleshooting FAQ]] (first read FAQ in Playground)
 * [[Model and Features FAQ]] (first read FAQ in Playground)
 * [[A pragmatic Semantic Web Approach]]
-* [Naming rules](https://github.com/ozwillo/ozwillo-datacore/wiki/Naming-rules)
+* [[Naming rules]]
 
 ## For Datacore developers
 * [[MongoDB Quickstart]]
