@@ -1,8 +1,10 @@
 ## Creating or updating a data Project
 Creating a new data Project has to be done by an admin of the metamodel Project (osais.meta). Updating it as well, unless the Project Resource's rights have been setup differently using the Rights API.
 
-To **create** a data Project using the Playground (ex. myproject_0), the easiest way is to copy an existing one whose governance policy (configuration & default rights) is the closest to the wished one (see examples in next part):
-- select the Project to be copied in the top project dropdown. The Projet Portal is displayed in the Playground.
+First, it's advised to have a dedicated Portal organization (named ex. Ozwillo Datacore poi Admins) that will give admin rights over this Project's Resources. If there's none yet, create one and invite there app developers and app admins. Then retrieve its id, ex. browser by enabling your browser's debug mode ex. Firebug in Firefox and looking in the POST response.
+
+Then, to **create** a data Project using the Playground (ex. myproject_0), the easiest way is to copy an existing one whose governance policy (configuration & default rights) is the closest to the wished one (see examples in next part) using the Datacore Playground:
+- select the Project to be copied in the top project dropdown. The Projet Portal is then displayed in the Playground.
 - click on the Project Resource (first link, ex. poi_0) to get it
 - click on the "edit" button of the Playground
 - click in the Playground URL bar and remove the project name (in order to prepare a POST but also to allow "undo" later), so that it reads ``/dc/type/dcmp:Project_0``
@@ -10,12 +12,12 @@ To **create** a data Project using the Playground (ex. myproject_0), the easiest
 - click in the Playground URL bar and type CTRL-Z, so the URL reverts to ``/dc/type/dcmp:Project_0`` again
 - remove the "o:version" line in the Project Resource (required for creating a new project)
 - replace all occurrences in the Project Resource of the name (versioned ex. poi_0, unversioned ex. poi) and major version (ex. 0) of the project by the new ones (ex. resp. myproject_0, myproject, 0)
-- do other changes in the Project Resource as wished. For that, see next part: visible projects, rights including notably replacing resourceOwners (usually by the id of a dedicated Portal organization named ex. Ozwillo Datacore poi Admins, that can be retrieved in the browser by enabling its debug mode ex. Firebug in Firefox and looking in the POST response) ; and usually: check that dcmp:frozenModelNames and dcmp:allowedModelPrefixes (and dcmp:forkedUris) are empty and that dcmp:modelLevelSecurityEnabled is false.
-- click on POST to create it
+- do other changes in the Project Resource as wished. For that, see next part: visible projects, rights including notably replacing resourceOwners (usually by the id of said Portal organization dedicated to this project's admins) ; and usually: check that dcmp:frozenModelNames and dcmp:allowedModelPrefixes (and dcmp:forkedUris) are empty and that dcmp:modelLevelSecurityEnabled is false.
+- click on POST to create it.
 
 And it's then advised to:
 - add its URI to the oasis.main project's visible projects, then save the oasis.sandbox so that it's own visible projects are recomputed (both using the Playground's edit/POST button)
-- notify its resourceOwners of its creation by email
+- notify its resourceOwners of its creation by email.
 
 To **update** a data Project using the Playground, it's the same, only that obviously that's the Project to be updated that has to be selected and that the name has not to be replaced, and more importantly in the Project Resource the current "o:version" line must not be removed.
 
