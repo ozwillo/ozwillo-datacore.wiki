@@ -5,6 +5,7 @@ The best Datacore quickstart & documentation is its live Playground UI, availabl
 * [[Permissions, rights and governance]] (for app developers)
 * [[Configuring Projects and Default Rights]]
 * [[How to use Rights API and setup permissions]] (for app developers)
+* [[Developing apps that collaborate on data]] (for app developers)
 * [[Tutorial - City & Country]] (slightly obsolete, rather read and use the Playground)
 * [[References and Samples]] - Citizen Kin, Investment Promotion... (not up-to-date)
 * [Business Configuration](https://github.com/ozwillo/ozwillo-datacore) (README) - Define your own business Models
