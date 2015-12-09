@@ -1,7 +1,7 @@
 ## Creating or updating a data Project
 Creating a new data Project has to be done by an admin of the metamodel Project (osais.meta). Updating it as well, unless the Project Resource's rights have been setup differently using the Rights API.
 
-To **create** a data Project using the Playground (ex. myproject_0), the easiest way is to copy an existing one whose governance policy (configuration & default rights) is the closest to the wished one:
+To **create** a data Project using the Playground (ex. myproject_0), the easiest way is to copy an existing one whose governance policy (configuration & default rights) is the closest to the wished one (see examples in next part):
 - select the Project to be copied in the top project dropdown. The Projet Portal is displayed in the Playground.
 - click on the Project Resource (first link, ex. poi_0) to get it
 - click on the "edit" button of the Playground
@@ -15,5 +15,31 @@ To **create** a data Project using the Playground (ex. myproject_0), the easiest
 
 To **update** a data Project using the Playground, it's the same, only that obviously that's the Project to be updated that has to be selected and that the name has not to be replaced, and more importantly in the Project Resource the current "o:version" line must not be removed.
 
-## Examples of common default (Rights) setups in Projects
+## Project configuration
+Here's what matters in a Project Resource / Project configuration (see also in the Playground [Explore available models and projects](https://data.ozwillo.com/dc-ui/index.html#exploreMetamodel)):
+- its name, which must be unique since it plays the role of an ID. It should be in lower, camel case in the form unversionName_majorVersion (ex. geo_1), unless it is a version-less "façade" project that is only a passthrough link to the latest official major version of a given project (ex. geo, with geo_1 as single visible project).
+- its visible Projects (dcmp:localVisibleProjects). Put there (URIs of) all Projects containing data (& models) that is directly referred to from this Project but not in it. NB. don't mind the dcmp:visibleProjectNames field because it is computed.
+- dcmp:forkedUris. Put there URIs of visible models that you want to fork in this project (i.e. have your own editable copy of it, such as to draft evolutions of it), by then doing GET, edit and POST on each of them.
+- generic governance policies : dcmp:frozenModelNames (a list of frozen model names or "*"), dcmp:allowedModelPrefixes.
+- its default rights policy : mainly dcmp:modelLevelSecurityEnabled (keep it to false in order to use dcmp:securityDefaults, unless different rights policies have to be set up on each Model of the same Project) and dcmp:securityDefaults (see examples below). There also are dcmp:securityConstraints, dcmp:visibleSecurityConstraints (should not be modified unless for facade projects).
 
+## Examples of common default (Rights) setups
+In short, data permissions are default permissions (which are configured on its Project's dcmp:securityDefaults, unless dcmp:modelLevelSecurityEnabled, in which case on its Model's dcmo:security which has the same format), plus Resource-level permissions (visible in the "ownedEntities" field of the output of queries in debug mode, i.e. using the "?" button in the Playground).
+
+Here are some examples of Project's dcmp:securityDefaults configuration to start from. They can also be applied at a single's Model own dcmo:security.
+
+### Import-only public data project
+Mainly, it's readable by all (dcmp:authentifiedReadable:true) but not writable by anybody except project admins (dcmp:authentifiedCreatable/Writable:false).
+(NB. import-only private data would not make sense)
+
+Example : geo_1 (and its façade project geo).
+
+### Standard, app (user)-gathered public data Project
+It differs in that it's dcmp:authentifiedCreatable so that anybody can contribute its own data Resources (and dcmp:authentifiedReadable).
+
+Example : poi_0.
+
+### Private data Project
+It differs from the public data project in that it's not readable by anybody (dcmp:authentifiedReadable:false) (except the owner(s) and project admins).
+
+Example : citizenkin_0 (beware, it's also dcmp:modelLevelSecurityEnabled because default security is configured directly on its models).
