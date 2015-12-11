@@ -1,5 +1,5 @@
 ## For Datacore consumers
-The best Datacore quickstart & documentation is its live Playground UI, available at ``data.ozwillo.com`` from http://doc.ozwillo.com for the default Datacore, or at ``localhost:8080`` on your own local deployment.
+The best Datacore quickstart & documentation is its live Playground UI, available at ``data.ozwillo-preprod.eu`` from http://doc.ozwillo.com for the default Datacore, or at ``localhost:8080`` on your own local deployment.
 
 [Intro - README](https://github.com/ozwillo/ozwillo-datacore/blob/master/README.md)
 * Datacore Intro
