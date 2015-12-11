@@ -12,7 +12,7 @@ Then, to **create** a data Project using the Playground (ex. myproject_0), the e
 - click in the Playground URL bar and type CTRL-Z, so the URL reverts to ``/dc/type/dcmp:Project_0`` again
 - remove the "o:version" line in the Project Resource (required for creating a new project)
 - replace all occurrences in the Project Resource of the name (versioned ex. poi_0, unversioned ex. poi) and major version (ex. 0) of the project by the new ones (ex. resp. myproject_0, myproject, 0)
-- do other changes in the Project Resource as wished. For that, see next part: visible projects, rights including notably replacing resourceOwners (usually by the id of said Portal organization dedicated to this project's admins) ; and usually: check that dcmp:frozenModelNames and dcmp:allowedModelPrefixes (and dcmp:forkedUris) are empty and that dcmp:modelLevelSecurityEnabled is false.
+- do other changes in the Project Resource as wished. For that, see next part: visible projects, rights including notably replacing resourceOwners (usually by the id of said Portal organization dedicated to this project's admins) ; and usually: check that dcmp:frozenModelNames and dcmp:allowedModelPrefixes (and dcmp:forkedUris) are empty and that dcmp:modelLevelSecurityEnabled is true (else Resource-level permissions are disabled !).
 - click on POST to create it.
 
 And it's then advised to:
@@ -27,7 +27,7 @@ Here's what matters in a Project Resource / Project configuration (see also in t
 - its visible Projects (dcmp:localVisibleProjects). Put there (URIs of) all Projects containing data (& models) that is directly referred to from this Project but not in it. NB. don't mind the dcmp:visibleProjectNames field because it is computed.
 - dcmp:forkedUris. Put there URIs of visible models that you want to fork in this project (i.e. have your own editable copy of it, such as to draft evolutions of it), by then doing GET, edit and POST on each of them.
 - generic governance policies : dcmp:frozenModelNames (a list of frozen model names or "*"), dcmp:allowedModelPrefixes.
-- its default rights policy : mainly dcmp:modelLevelSecurityEnabled (keep it to false in order to use dcmp:securityDefaults, unless different rights policies have to be set up on each Model of the same Project in its dcmo:security) and dcmp:securityDefaults (see examples below), whose dcmp:resourceOwners are the project's admins. There also are dcmp:securityConstraints, dcmp:visibleSecurityConstraints (should not be modified unless for facade projects).
+- its default rights policy : mainly dcmp:modelLevelSecurityEnabled (keep it to true in order to enable Resource-level permissions in addition to default ones, which are the Project's dcmp:securityDefaults or rather its Model's dcmo:security if any, which last case is only useful if different rights policies have to be set up on each Model of the same Project) and dcmp:securityDefaults (see examples below), whose dcmp:resourceOwners are the project's admins. There also are dcmp:securityConstraints, dcmp:visibleSecurityConstraints (should not be modified unless for facade projects).
 
 ## Examples of common default (Rights) setups
 In short, data permissions are default permissions (which are configured on its Project's dcmp:securityDefaults, unless dcmp:modelLevelSecurityEnabled, in which case on its Model's dcmo:security which has the same format), plus Resource-level permissions (visible in the "ownedEntities" field of the output of queries in debug mode, i.e. using the "?" button in the Playground).
