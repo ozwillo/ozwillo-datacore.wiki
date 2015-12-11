@@ -30,12 +30,12 @@ Here's what matters in a Project Resource / Project configuration (see also in t
 - its default rights policy : mainly dcmp:modelLevelSecurityEnabled (keep it to true in order to enable Resource-level permissions in addition to default ones, which are the Project's dcmp:securityDefaults or rather its Model's dcmo:security if any, which last case is only useful if different rights policies have to be set up on each Model of the same Project) and dcmp:securityDefaults (see examples below), whose dcmp:resourceOwners are the project's admins. There also are dcmp:securityConstraints, dcmp:visibleSecurityConstraints (should not be modified unless for facade projects).
 
 ## Examples of common default (Rights) setups
-In short, data permissions are default permissions (which are configured on its Project's dcmp:securityDefaults, unless dcmp:modelLevelSecurityEnabled, in which case on its Model's dcmo:security which has the same format), plus Resource-level permissions (visible in the "ownedEntities" field of the output of queries in debug mode, i.e. using the "?" button in the Playground).
+In short, data permissions are default permissions (which are the Project's dcmp:securityDefaults or rather its Model's dcmo:security if any, which last case is only useful if different rights policies have to be set up on each Model of the same Project), plus if dcmp:modelLevelSecurityEnabled Resource-level permissions (visible in the "ownedEntities" field of the output of queries in debug mode, i.e. using the "?" button in the Playground).
 
 Here are some examples of Project's dcmp:securityDefaults configuration to start from. They can also be applied at a single's Model own dcmo:security.
 
 ### Import-only public data project
-Mainly, it's readable by all (dcmp:authentifiedReadable:true) but not writable by anybody (dcmp:authentifiedCreatable/Writable:false) except project admins i.e. default resourceOwners.
+Mainly, it's readable by all (dcmp:authentifiedReadable:true) but not writable by anybody (dcmp:authentifiedCreatable/Writable:false) except project admins i.e. default resourceOwners. It can also have dcmp:modelLevelSecurityEnabled set to false, unless their ownership is expected to be given to users at some point.
 (NB. import-only private data would not make sense)
 
 Example : geo_1 (and its façade project geo).
@@ -48,4 +48,4 @@ Example : poi_0.
 ### Private data Project
 It differs from the public data project in that it's not readable by anybody (dcmp:authentifiedReadable:false) (except the owner(s) and project admins).
 
-Example : citizenkin_0 (beware, it's also dcmp:modelLevelSecurityEnabled because default security is configured directly on its models).
+Example : citizenkin_0.
