@@ -7,14 +7,14 @@ The best Datacore quickstart & documentation is its live Playground UI, availabl
 * Client Use - use it from your own business application
 
 For model designers
-* [[Playground & Import UI demo scenario - Provto & OpenElec]]
-* [[Naming rules]]
+* [[Playground & Import UI demo scenario - Provto & OpenElec]] - Define your own business Models
+* Model [[Naming rules]]
 
 For app develpers
+* [[Developing apps that collaborate on data]]
 * [[Permissions, rights and governance]]
 * [[Configuring Projects and Default Rights]]
 * [[How to use Rights API and setup permissions]]
-* [[Developing apps that collaborate on data]]
 
 Older stuff
 * [[Tutorial - City & Country]] (slightly obsolete, rather read and use the Playground)
