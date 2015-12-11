@@ -1,10 +1,10 @@
 ## For Datacore consumers
 The best Datacore quickstart & documentation is its live Playground UI, available at ``data.ozwillo.com`` from http://doc.ozwillo.com for the default Datacore, or at ``localhost:8080`` on your own local deployment.
 
-Intro
-* [Datacore Intro](https://github.com/ozwillo/ozwillo-datacore) (README)
-* [Business Configuration](https://github.com/ozwillo/ozwillo-datacore) (README) - Define your own business Models
-* [Client Use](https://github.com/ozwillo/ozwillo-datacore) (README) - use it from your own business application
+[Intro - README](https://github.com/ozwillo/ozwillo-datacore/blob/master/README.md)
+* Datacore Intro
+* Business Configuration - Define your own business Models
+* Client Use - use it from your own business application
 
 For model designers
 * [[Playground & Import UI demo scenario - Provto & OpenElec]]
