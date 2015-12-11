@@ -26,3 +26,20 @@ And when interacting with data always **"think Datacore"**, that is at all times
 
 - taking in to account the facts that current, local data might not be up-to-date or in sync with the Datacore's,
 - and that there may be more data in the Datacore.
+
+
+## Thinking Datacore - the example of Agrilocal and the Portal
+Les données org d'Agrilocal deviennent donc un cache de celles du Datacore, ou / et l'inverse.
+Il faut donc appeler le Datacore pour être sûr d'avoir les derniers changements. Ca peut être fait efficacement en utilisant bien le GET avec la version en header i.e. utilisation du cache client HTTP par Entity Tag (ETag) : https://data.ozwillo-dev.eu/dc-ui/index.html#!/dc/getData_get_7
+=> la seule question est : quand / à quel fréquence appeler le Datacore ?
+Au minimum :
+- lors de tout usage nécessitant les données à jour (ex. recopie d'un champ d'une org dans une autre donnée)
+- lors de tout PUT, catcher les erreurs "version obsolète", et mettre alors à jour les données locales, en disant à l'utilisateur "désolé, il y avait une version plus récente, merci de refaire vos changements par-dessus".
+- Ou lui faciliter alors la vie, ex. en faisant un diff et en mettant dans chaque champ changé LES DEUX VALEURS récupérer et sienne.
+- Et si possible éviter ce cas en vérifiant dans le Datacore plus souvent, par exemple au moment où il passe en mode édition, voire toutes les minutes en fond de tâche quand il est en mode édition.
+
+
+## Data consistency
+Pour la synchro, penser à mettre en header le projet et la version, voir le Playground technique Swagger https://data.ozwillo-dev.eu/dc-ui/index.html#!/dc/putDataInType_put_6 et au-dessus dans la FAQ "Access Denied" et "Version of data resource to update is required".
+
+La version permet le optimistic locking et garantit l'atomicité d'un changement sur une org et l'intégrité des données. La cohérence au-delà d'une seule data Resource (org...) doit bien sûr être par contre vérifiée par les applications.
