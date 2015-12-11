@@ -35,3 +35,5 @@ The same process can be used to configure any other right policy (give rights to
 So in a few words, you have to talk to AtolCD Kernel admins (and Ozwillo admins) in order to get such a refresh token (and maybe for another, dedicated account) if you want other people to update the data than the original creator.
 
 
+## Working on collaborative data
+
