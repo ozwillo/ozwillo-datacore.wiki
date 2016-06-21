@@ -48,18 +48,18 @@ In short, data permissions are
 Here are some examples of Project's _dcmp:securityDefaults_ configuration to start from. They can also be applied at a single's Model own _dcmo:security_.
 
 ### Import-only public data project
-Mainly, it's readable by all (_dcmp:authentifiedReadable:true_) but not writable by anybody (_dcmp:authentifiedCreatable/Writable:false_) except project admins i.e. default resourceOwners. It can also have _dcmp:modelLevelSecurityEnabled_ (and _dcmp:useModelSecurity_) set to false, unless their ownership is expected to be given to users at some point.
+Mainly, it's readable by all (_dcms:isAuthentifiedReadable_ is true) but not writable by anybody (_dcms:isAauthentifiedCreatable/Writable_ is false) except project admins i.e. default resourceOwners. It can also have _dcmp:modelLevelSecurityEnabled_ (and _dcmp:useModelSecurity_) set to false, unless their ownership is expected to be given to users at some point.
 
 NB. import-only private data would not make sense.
 
 Example : geo_1 (and its façade project geo).
 
 ### Standard, app (user)-gathered public data Project
-It differs in that it's _dcmp:authentifiedCreatable_ so that anybody can contribute its own data Resources (and _dcmp:authentifiedReadable_).
+It differs in that it's _dcms:isAuthentifiedCreatable_ so that anybody can contribute its own data Resources (and _dcms:isAuthentifiedReadable_).
 
 Example : poi_0.
 
 ### Private data Project
-It differs from the public data project in that it's not readable by anybody (_dcmp:authentifiedReadable:false_) (except the owner(s) and project admins).
+It differs from the public data project in that it's not readable by anybody (_dcmp:isAuthentifiedReadable_ is false) (except the owner(s) and project admins).
 
 Example : citizenkin_0 (though it's not required, it also has _dcmp:useModelSecurity_ set to true because all its models have historically defined their own security).
