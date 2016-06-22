@@ -3,17 +3,17 @@ The Rights API (see also its Swagger online doc UI in the Playground) allows to 
 
 Those ACLs may contain u_[username] or groups defined in Kernel using User Directory or Social API or (DEV MODE ONLY) mock auth conf.
 
-Said groups are provided in "sub_groups" in [the Introspection endpoint's reponse that validates the token](https://github.com/pole-numerique/oasis-datacore/wiki/How-to-authenticate-to-kernel-oauth2). In Spring / Java, they are [the OAuth token's GrantedAuthorities](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/security/DCUserImpl.java).
+Said groups are provided in "sub_groups" in [the Introspection endpoint's reponse that validates the token](https://github.com/ozwillo/ozwillo-datacore/wiki/How-to-authenticate-to-kernel-oauth2). In Spring / Java, they are [the OAuth token's GrantedAuthorities](https://github.com/ozwillo/ozwillo-datacore/blob/master/ozwillo-datacore-core/src/main/java/org/oasis/datacore/core/security/DCUserImpl.java).
 
 To create such groups, you must use the User Directory API (or Social API, but it's not ready yet) provided by the OASIS Kernel.
 
-There also are [Model-wide configurable "shortcuts"](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/meta/model/DCSecurity.java) for handling default cases in an efficient way [by skipping Resource-level permissions checking](https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/security/EntityPermissionEvaluator.java).
+There also are [Model-wide configurable "shortcuts"](https://github.com/ozwillo/ozwillo-datacore/blob/master/ozwillo-datacore-core/src/main/java/org/oasis/datacore/core/meta/model/DCSecurity.java) for handling default cases in an efficient way [by skipping Resource-level permissions checking](https://github.com/ozwillo/ozwillo-datacore/blob/master/ozwillo-datacore-core/src/main/java/org/oasis/datacore/core/security/EntityPermissionEvaluator.java).
 
 
 ## Examples
 Here are unit tests that can be useful for understanding the rights API (the testAddRightAndVerify method might be of some help) :
 
-https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-rest-server/src/test/java/org/oasis/datacore/rest/server/RightsTest.java
+https://github.com/ozwillo/ozwillo-datacore/blob/master/ozwillo-datacore-rest-server/src/test/java/org/oasis/datacore/rest/server/RightsTest.java
 
 Here is an explanation with an example :
 
@@ -33,10 +33,10 @@ For instance if a resource has the string "group_a" in its writers list, and Bob
 
 There are also "user" groups prefixed with "u_" which are special rights set up by default by the datacore when a resource is created. When Bob (whose ID is 3454-4343-590954) creates a resource in the datacore, the list of owners of that resource will automatically be set to [ "u_3454-4343-590954" ]. At kernel level, there will be no need to define "u_3454-4343-590954" in Bob's rights list as the Datacore will do it automatically when user infos are filled in.
 
-https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/security/DCUserImpl.java <= line 56
+https://github.com/ozwillo/ozwillo-datacore/blob/master/ozwillo-datacore-core/src/main/java/org/oasis/datacore/core/security/DCUserImpl.java <= line 56
 
 In the Datacore, users are identified by their field "sub" read from the Kernel.
 
 Finally, concerning rights on Models, in the same way there are several lists that contain rights (those are on DCSecurity of DCModel). See the comments in the code below that explain precisely what each permission does :
 
-https://github.com/pole-numerique/oasis-datacore/blob/master/oasis-datacore-core/src/main/java/org/oasis/datacore/core/meta/model/DCSecurity.java
+https://github.com/ozwillo/ozwillo-datacore/blob/master/ozwillo-datacore-core/src/main/java/org/oasis/datacore/core/meta/model/DCSecurity.java
