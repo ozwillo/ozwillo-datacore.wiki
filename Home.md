@@ -10,7 +10,8 @@ For model designers
 * [[Playground & Import UI demo scenario - Provto & OpenElec]] - Define your own business Models
 * Model [[Naming rules]]
 
-For app develpers
+For app developers
+* [[Playground quickstart]]
 * [[Developing apps that collaborate on data]]
 * [[Permissions, rights and governance]]
 * [[Configuring Projects and Default Rights]]
