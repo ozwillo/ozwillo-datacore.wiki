@@ -1,11 +1,10 @@
-## Creating or updating a Project
-Creating a new data Project has to be done by an admin of the metamodel Project (oasis.meta). Updating it as well, unless the Project Resource's rights have been setup differently using the Rights API.
+## Creating or updating a project
 
-First, it's advised to have a dedicated Portal organization (named ex. Ozwillo Datacore poi Admins) that will give admin rights over this Project's Resources. If there's none yet, create one in the Portal and invite there app developers and app admins. Then retrieve its Kernel id (eg by enabling your browser's debug mode and looking in the POST response at creation time or in the GET response at page load time) :
+Creating a new data project has to be done by an admin of the metamodel project (`oasis.meta`). Updating it as well, unless the project resource's rights have been setup differently using the Rights API.
 
-[[img/Get_Organization_Kernel_Id.png]]
+First, it's advised to have a dedicated Portal organization (named ex. Ozwillo Datacore poi Admins) that will give admin rights over this project's resources. If there's none yet, create one in the Portal and invite there app developers and app admins. Then retrieve its kernel id by looking at the organization URI in your browser (eg _https://portal.ozwillo-preprod.eu/my/organization/2e6039b5-85d5-46b7-95f9-9fff77738626_ for the Ozwillo organization, the Kernel id being the UUID in the URI)
 
-Then, to **create** a data Project using the Playground (ex. myproject_0), the easiest way is to copy an existing one whose governance policy (configuration & default rights) is the closest to the wished one (see examples in next part) using the Datacore Playground:
+Then, to **create** a data project using the Playground (ex. myproject_0), the easiest way is to copy an existing one whose governance policy (configuration & default rights) is the closest to the wished one (see examples in next part) using the Datacore Playground:
 - select the Project to be copied in the top project dropdown. The Projet Portal is then displayed in the Playground.
 - click on the Project Resource link (first link, ex. poi_0) to get it
 - click on the "edit" button of the Playground
