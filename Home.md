@@ -7,7 +7,7 @@ The best Datacore quickstart & documentation is its live Playground UI, availabl
 * Client Use - use it from your own business application
 
 For model designers
-* [[Playground & Import UI demo scenario - Provto & OpenElec]] - Define your own business Models
+* [Playground & Import UI demo scenario - Provto & OpenElec](./Playground-&-Import-UI-demo-scenario---Provto-&-OpenElec) - Define your own business Models
 * Model [[Naming rules]]
 
 For app developers
@@ -18,7 +18,7 @@ For app developers
 * [[How to use Rights API and setup permissions]]
 
 Older stuff
-* [[Tutorial - City & Country]] (slightly obsolete, rather read and use the Playground)
+* [Tutorial - City & Country](./Tutorial---City-&-Country) (slightly obsolete, rather read and use the Playground)
 * [[References and Samples]] - Citizen Kin, Investment Promotion... (not up-to-date)
 * [[A pragmatic Semantic Web Approach]]
 
@@ -34,4 +34,4 @@ FAQ
 * [[Deployment Architecture]]
 * [[How to authenticate to Kernel OAuth2]]
 * [[How to use OAuth2 with Datacore]]
-* [[Architecture - Main modules (WIP)]]
+* [Architecture - Main modules (WIP)](./Architecture---Main-modules-(WIP))
